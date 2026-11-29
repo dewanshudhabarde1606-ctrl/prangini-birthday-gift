@@ -1,130 +1,74 @@
 
-import { useRef, useState } from "react";
-import "./../styles/Welcome.css";
+import { useState } from "react";
+import "../styles/welcome.css";
 
-import trainVideo from "../assets/videos/train-arrival.mp4";
-import announcementAudio from "../assets/audio/announcement.mp3";
+import welcomeVideo from "../assets/videos/welcome-bg.mp4";
 
-function Welcome() {
-  const [started, setStarted] = useState(false);
-  const [videoEnded, setVideoEnded] = useState(false);
+function Welcome({ onYes }) {
+  const [noClicked, setNoClicked] = useState(false);
+  const [transitioning, setTransitioning] = useState(false);
 
-  const videoRef = useRef(null);
-  const announcementRef = useRef(null);
+  const handleYes = () => {
+    if (transitioning) return;
 
-  const beginJourney = async () => {
-    setStarted(true);
+    setTransitioning(true);
 
-    // Start train video with its original sound
-    if (videoRef.current) {
-      videoRef.current.volume = 0.55;
-
-      try {
-        await videoRef.current.play();
-      } catch (error) {
-        console.error("Train video playback failed:", error);
-      }
-    }
-
-    // Start railway announcement voice
-    if (announcementRef.current) {
-      announcementRef.current.volume = 1;
-
-      try {
-        await announcementRef.current.play();
-      } catch (error) {
-        console.error("Announcement playback failed:", error);
-      }
-    }
+    // Directly open BirthdayJourney
+    onYes();
   };
 
   return (
-    <main className="welcome-page">
+    <main className={`welcome-page ${transitioning ? "welcome-exit" : ""}`}>
+      <video
+        className="welcome-video"
+        src={welcomeVideo}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+      />
 
-      {/* INTRO SCREEN */}
-      {!started && (
-        <section className="intro-screen">
-          <div className="intro-particles"></div>
+      <div className="welcome-overlay" />
 
-          <div className="intro-content">
-            <p className="eyebrow">
-              A LITTLE SURPRISE FOR SOMEONE SPECIAL
-            </p>
+      <section className="welcome-content">
+        <p className="welcome-small">A little surprise for you</p>
 
-            <h1>Hey, !</h1>
+        <h1>Hello Dear,</h1>
 
-            <h2>
-              Some Moments Deserve
-              <br />
-              To Be Beautiful...
-            </h2>
+        <p className="welcome-description">
+          This is a small effort for you.
+          <br />
+          Made with a little love and lots of feelings.
+        </p>
 
-            <p className="intro-description">
-              A little journey, a few surprises and lots of reasons to smile.
-            </p>
+        <h2>Want to look at your gift?</h2>
 
-            <button
-              className="begin-button"
-              onClick={beginJourney}
-            >
-              LET'S BEGIN <span>→</span>
-            </button>
+        <div className="welcome-buttons">
+          <button
+            className="yes-button"
+            onClick={handleYes}
+            disabled={transitioning}
+          >
+            YES, LET'S GO ♡
+          </button>
 
-            <p className="intro-footer">
-              Thoughtfully created for you ♡
-            </p>
-          </div>
-        </section>
-      )}
+          <button
+            className="no-button"
+            onClick={() => setNoClicked(true)}
+            disabled={transitioning}
+          >
+            NO
+          </button>
+        </div>
 
-      {/* TRAIN SCENE */}
-      <section
-        className="train-scene"
-        style={{ display: started ? "block" : "none" }}
-      >
-        <video
-          ref={videoRef}
-          className="train-video"
-          src={trainVideo}
-          autoPlay={false}
-          muted={false}
-          playsInline
-          preload="auto"
-          onEnded={() => setVideoEnded(true)}
-        />
-
-        <audio
-          ref={announcementRef}
-          src={announcementAudio}
-          preload="auto"
-        />
-
-       
-
-        {videoEnded && (
-          <div className="welcome-overlay">
-            <p>YOUR SPECIAL JOURNEY BEGINS HERE</p>
-
-            <h1>Welcome Aboard,</h1>
-
-            <h2>Miss Beautiful!</h2>
-
-            <p className="guest-name">
-              Love ♡
-            </p>
-
-            <button
-              className="begin-button"
-              onClick={() => {
-                alert("Next scene coming soon!");
-              }}
-            >
-              LET'S BEGIN OUR JOURNEY →
-            </button>
+        {noClicked && !transitioning && (
+          <div className="no-message">
+            <h3>No? Explore this journey! 🥺😭</h3>
+            <p>Don't break my little heart!</p>
           </div>
         )}
       </section>
-
     </main>
   );
 }
