@@ -1,129 +1,167 @@
 
+/* FULL SCREEN WELCOME */
+
 .welcome-page {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100%;
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
   overflow: hidden;
-  display: grid;
-  place-items: center;
-  background: #30263d;
-  color: white;
-  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #17121d;
+  color: #fff;
+  font-family: Georgia, "Times New Roman", serif;
+  z-index: 9999;
+  isolation: isolate;
 }
 
-.welcome-video {
+/* BACKGROUND VIDEO */
+
+.welcome-background-video {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
+  z-index: -2;
 }
 
 .welcome-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    135deg,
-    rgba(30, 21, 39, 0.65),
-    rgba(75, 37, 64, 0.42)
-  );
+  z-index: -1;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(15, 10, 20, 0.7),
+      rgba(15, 10, 20, 0.25),
+      rgba(15, 10, 20, 0.65)
+    ),
+    linear-gradient(
+      0deg,
+      rgba(10, 8, 15, 0.45),
+      transparent 60%
+    );
 }
+
+/* CONTENT */
 
 .welcome-content {
   position: relative;
   z-index: 2;
-  width: min(650px, 90%);
+  width: min(90%, 650px);
+  padding: 35px 25px;
   text-align: center;
-  padding: 30px 15px;
-  animation: welcomeReveal 1.2s ease both;
+  animation: welcomeReveal 1.3s ease both;
 }
 
-.welcome-small {
-  color: #ffd6d2;
+.welcome-small-text {
+  color: #f5d5a3;
+  font-family: Arial, sans-serif;
   font-size: 11px;
-  letter-spacing: 4px;
-  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  margin-bottom: 25px;
 }
 
 .welcome-content h1 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(48px, 9vw, 82px);
-  margin: 10px 0;
+  margin: 0;
+  color: #fff0d7;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 400;
+  text-shadow: 0 4px 25px rgba(0, 0, 0, 0.45);
 }
 
 .welcome-description {
-  font-size: 14px;
-  line-height: 1.9;
-  color: #fce6e4;
+  margin: 18px 0 38px;
+  color: #f5e6d8;
+  font-size: clamp(15px, 2.5vw, 19px);
+  letter-spacing: 0.04em;
 }
 
 .welcome-content h2 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: clamp(24px, 4vw, 34px);
-  margin: 35px 0 22px;
+  margin: 0 0 28px;
+  color: #fff7ec;
+  font-size: clamp(19px, 3vw, 27px);
+  font-weight: 400;
 }
+
+/* BUTTONS */
 
 .welcome-buttons {
   display: flex;
   justify-content: center;
-  gap: 15px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
 }
 
 .welcome-buttons button {
-  padding: 14px 35px;
-  border-radius: 35px;
+  min-width: 125px;
+  padding: 14px 27px;
+  border-radius: 40px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.18em;
   cursor: pointer;
-  font-weight: 600;
-  letter-spacing: 1px;
   transition: 0.3s ease;
 }
 
-.welcome-buttons button:disabled {
-  cursor: default;
-  opacity: 0.7;
+.welcome-yes-button {
+  border: 1px solid #f4d6a5;
+  background: #f4d6a5;
+  color: #33251f;
 }
 
-.yes-button {
-  border: none;
-  color: #694b63;
-  background: #ffe3ce;
-}
-
-.yes-button:hover {
+.welcome-yes-button:hover {
   transform: translateY(-4px);
-  box-shadow: 0 0 25px rgba(255, 224, 204, 0.5);
+  background: #fff0d2;
+  box-shadow: 0 8px 25px rgba(255, 221, 167, 0.25);
 }
 
-.no-button {
-  border: 1px solid rgba(255, 255, 255, 0.7);
-  background: transparent;
-  color: white;
+.welcome-yes-button:disabled {
+  opacity: 0.7;
+  cursor: wait;
 }
 
-.no-button:hover {
-  background: rgba(255, 255, 255, 0.15);
+.welcome-no-button {
+  border: 1px solid rgba(255, 239, 220, 0.75);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff2e4;
+  backdrop-filter: blur(8px);
 }
 
-.no-message {
-  margin-top: 25px;
-  animation: welcomeReveal 0.5s ease both;
+.welcome-no-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-4px);
 }
 
-.no-message h3 {
-  font-family: "Cormorant Garamond", serif;
-  font-size: 25px;
+/* NO MESSAGE */
+
+.welcome-no-message {
+  margin: 28px auto 0;
+  animation: welcomeReveal 0.6s ease both;
 }
 
-.no-message p {
+.welcome-no-message p {
+  margin: 0 0 8px;
+  color: #ffe1bd;
+  font-size: 17px;
+}
+
+.welcome-no-message span {
+  color: #fff;
   font-size: 13px;
-  color: #ffe0dc;
 }
+
+/* ANIMATION */
 
 @keyframes welcomeReveal {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(20px);
   }
 
   to {
@@ -132,16 +170,19 @@
   }
 }
 
+/* RESPONSIVE */
+
 @media (max-width: 600px) {
   .welcome-content {
-    padding: 20px 10px;
+    padding: 30px 15px;
   }
 
-  .welcome-description {
-    font-size: 12px;
+  .welcome-buttons {
+    gap: 10px;
   }
 
   .welcome-buttons button {
-    padding: 13px 27px;
+    min-width: 110px;
+    padding: 13px 20px;
   }
 }

@@ -2,49 +2,48 @@
 import { useEffect, useRef, useState } from "react";
 import "./BirthdayJourney.css";
 
-import birthdayGate from "../assets/videos/birthday-gate.mp4";
+import gateVideo from "../assets/videos/birthday-gate.mp4";
+import trainInteriorVideo from "../assets/videos/intrain.mp4";
+
 import announcementAudio from "../assets/audio/announcement-platform.mp3";
-import trainWhistle from "../assets/audio/train-whistle.mp3";
+import whistleAudio from "../assets/audio/train-whistle.mp3";
 
 function BirthdayJourney() {
-  const videoRef = useRef(null);
+  const gateVideoRef = useRef(null);
+  const interiorVideoRef = useRef(null);
+
   const announcementRef = useRef(null);
   const whistleRef = useRef(null);
 
   const [showTitle, setShowTitle] = useState(false);
   const [showEnter, setShowEnter] = useState(false);
+  const [scene, setScene] = useState("platform");
 
   useEffect(() => {
-    const video = videoRef.current;
+    const video = gateVideoRef.current;
 
     if (video) {
       video.playbackRate = 0.8;
-
-      video.play().catch((error) => {
-        console.log("Video playback error:", error);
-      });
+      video.play().catch(() => {});
     }
 
-    const playAudio = (audio) => {
-      if (!audio) return;
+    const announcement = announcementRef.current;
+    const whistle = whistleRef.current;
 
-      audio.currentTime = 0;
+    if (announcement) {
+      announcement.volume = 0.8;
+      announcement.play().catch(() => {});
+    }
 
-      audio.play().catch((error) => {
-        console.log("Audio playback error:", error);
-      });
-    };
+    if (whistle) {
+      whistle.volume = 0.7;
+      whistle.play().catch(() => {});
+    }
 
-    // Both sounds start on the second page
-    playAudio(announcementRef.current);
-    playAudio(whistleRef.current);
-
-    // Show title after train doors have opened
     const titleTimer = setTimeout(() => {
       setShowTitle(true);
     }, 6800);
 
-    // Show boarding invitation shortly afterwards
     const enterTimer = setTimeout(() => {
       setShowEnter(true);
     }, 8000);
@@ -52,61 +51,26 @@ function BirthdayJourney() {
     return () => {
       clearTimeout(titleTimer);
       clearTimeout(enterTimer);
-
-      video?.pause();
-      announcementRef.current?.pause();
-      whistleRef.current?.pause();
     };
   }, []);
 
+  useEffect(() => {
+    if (scene !== "journey") return;
+
+    const video = interiorVideoRef.current;
+
+    if (video) {
+      video.currentTime = 0;
+      video.play().catch(() => {});
+    }
+  }, [scene]);
+
+  const enterTrain = () => {
+    setScene("journey");
+  };
+
   return (
-    <main className="birthday-gate-page">
-      <video
-        ref={videoRef}
-        className="birthday-gate-video"
-        src={birthdayGate}
-        autoPlay
-        muted
-        playsInline
-        preload="auto"
-        onLoadedMetadata={() => {
-          if (videoRef.current) {
-            videoRef.current.playbackRate = 0.8;
-          }
-        }}
-      />
-
-      <div className="birthday-gate-overlay" />
-
-      <section className="birthday-gate-content">
-        {showTitle && (
-          <div className="gate-title">
-            <p className="gate-subtitle">
-              A SPECIAL JOURNEY BEGINS
-            </p>
-
-            <h1>BIRTHDAY EXPRESS</h1>
-
-            <div className="title-decoration">
-              <span />
-              ♡
-              <span />
-            </div>
-          </div>
-        )}
-
-        {showEnter && (
-          <div className="gate-enter">
-            <p>The doors are open just for you...</p>
-
-            <div className="enter-invitation">
-              ENTER THE TRAIN
-              <span>♡</span>
-            </div>
-          </div>
-        )}
-      </section>
-
+    <main className="birthday-journey">
       <audio
         ref={announcementRef}
         src={announcementAudio}
@@ -115,9 +79,68 @@ function BirthdayJourney() {
 
       <audio
         ref={whistleRef}
-        src={trainWhistle}
+        src={whistleAudio}
         preload="auto"
       />
+
+      {scene === "platform" && (
+        <section className="platform-scene">
+          <video
+            ref={gateVideoRef}
+            className="gate-video"
+            src={gateVideo}
+            autoPlay
+            muted
+            playsInline
+            preload="auto"
+          />
+
+          <div className="platform-vignette" />
+
+          <div className="platform-content">
+            {showTitle && (
+              <h1 className="birthday-express-title">
+                BIRTHDAY EXPRESS
+              </h1>
+            )}
+
+            {showEnter && (
+              <button
+                className="enter-train-button"
+                onClick={enterTrain}
+              >
+                ENTER THE TRAIN <span>♡</span>
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {scene === "journey" && (
+        <section className="journey-scene">
+          <div className="journey-video-wrapper">
+            <video
+              ref={interiorVideoRef}
+              className="train-interior-video"
+              src={trainInteriorVideo}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="auto"
+            />
+
+            <div className="journey-video-overlay" />
+
+            
+          </div>
+
+          <div className="journey-caption">
+            <span>THE JOURNEY BEGINS</span>
+            <p>Enjoy the view... ♡</p>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -1,71 +1,64 @@
 
 import { useState } from "react";
-import "../styles/Welcome.css";
-
+import "./../styles/welcome.css";
 import welcomeVideo from "../assets/videos/welcome-bg.mp4";
 
 function Welcome({ onYes }) {
   const [noClicked, setNoClicked] = useState(false);
-  const [transitioning, setTransitioning] = useState(false);
+  const [yesClicked, setYesClicked] = useState(false);
 
   const handleYes = () => {
-    if (transitioning) return;
+    if (yesClicked) return;
 
-    setTransitioning(true);
-
-    // Directly open BirthdayJourney
+    setYesClicked(true);
     onYes();
   };
 
   return (
-    <main className={`welcome-page ${transitioning ? "welcome-exit" : ""}`}>
+    <main className="welcome-page">
       <video
-        className="welcome-video"
+        className="welcome-background-video"
         src={welcomeVideo}
         autoPlay
         muted
         loop
         playsInline
-        preload="auto"
       />
 
       <div className="welcome-overlay" />
 
       <section className="welcome-content">
-        <p className="welcome-small">A little surprise for you</p>
+        <p className="welcome-small-text">A LITTLE SURPRISE ♡</p>
 
         <h1>Hello Dear,</h1>
 
         <p className="welcome-description">
-          This is a small effort for you.
-          <br />
-          Made with a little love and lots of feelings.
+          This is a small effort for you
         </p>
 
         <h2>Want to look at your gift?</h2>
 
         <div className="welcome-buttons">
           <button
-            className="yes-button"
+            className="welcome-yes-button"
             onClick={handleYes}
-            disabled={transitioning}
+            disabled={yesClicked}
           >
-            YES, LET'S GO ♡
+            YES ♡
           </button>
 
           <button
-            className="no-button"
+            className="welcome-no-button"
             onClick={() => setNoClicked(true)}
-            disabled={transitioning}
           >
             NO
           </button>
         </div>
 
-        {noClicked && !transitioning && (
-          <div className="no-message">
-            <h3>No? Explore this journey! 🥺😭</h3>
-            <p>Don't break my little heart!</p>
+        {noClicked && (
+          <div className="welcome-no-message">
+            <p>No? Explore this journey! 🥺😭</p>
+            <span>Don't break my little heart!</span>
           </div>
         )}
       </section>
