@@ -1,0 +1,744 @@
+
+.cricket-game {
+  min-height: 100vh;
+  position: relative;
+  overflow: hidden;
+  padding: 24px 5%;
+  color: #fff;
+  background: radial-gradient(ellipse at 50% 45%, #176b3e 0%, #073d27 48%, #031b14 100%);
+  font-family: inherit;
+}
+
+.stadium-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 180px;
+  pointer-events: none;
+  display: flex;
+  justify-content: space-between;
+  opacity: .8;
+}
+
+.stadium-lights span {
+  width: 240px;
+  height: 170px;
+  background: radial-gradient(ellipse, #fff5bd55, transparent 70%);
+}
+
+.game-header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  max-width: 1150px;
+  margin: auto;
+}
+
+.game-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.game-brand > span { font-size: 38px; }
+
+.game-brand small,
+.scoreboard small {
+  display: block;
+  color: #e6d69b;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.game-brand h1 {
+  margin: 4px 0 0;
+  font-size: 22px;
+  letter-spacing: 3px;
+}
+
+.scoreboard {
+  display: flex;
+  gap: 25px;
+  padding: 12px 20px;
+  border: 1px solid #ffffff35;
+  border-radius: 14px;
+  background: #001b12a8;
+}
+
+.scoreboard strong {
+  display: block;
+  margin-top: 5px;
+  color: #ffe69a;
+  font-size: 24px;
+}
+
+.scoreboard strong small {
+  display: inline;
+  font-size: 10px;
+  letter-spacing: 0;
+  color: #d4e5d7;
+}
+
+.game-title {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin: 35px 0 20px;
+}
+
+.game-title > span {
+  color: #f8d77c;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 4px;
+}
+
+.game-title h2 {
+  margin: 8px 0;
+  font-size: clamp(22px, 4vw, 38px);
+  letter-spacing: 2px;
+}
+
+.game-title p {
+  margin: 0;
+  color: #d2e7d8;
+  font-size: 14px;
+}
+
+.cricket-ground {
+  position: relative;
+  width: min(900px, 100%);
+  height: 300px;
+  margin: 0 auto;
+  overflow: hidden;
+  border: 2px solid #b6d48b66;
+  border-radius: 48% 48% 18px 18px;
+  background: radial-gradient(ellipse at center, #79ad50 0%, #337d3c 50%, #12502e 100%);
+  box-shadow: inset 0 0 50px #00220caa, 0 15px 40px #00170e88;
+}
+
+.crowd-lights {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 75px;
+  background: repeating-linear-gradient(90deg, #ffffff13 0 3px, transparent 3px 12px);
+  opacity: .7;
+}
+
+.ground-boundary {
+  position: absolute;
+  inset: 18px 7%;
+  border: 2px solid #e8f4b277;
+  border-radius: 50%;
+}
+
+.pitch {
+  position: absolute;
+  width: 56%;
+  height: 125px;
+  left: 22%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-radius: 12px;
+  background: linear-gradient(90deg, #b89a65, #e0c18a, #b89a65);
+  box-shadow: 0 0 20px #173b1d66;
+}
+
+.pitch-crease {
+  position: absolute;
+  top: 15px;
+  bottom: 15px;
+  width: 3px;
+  background: #fff8d6;
+}
+
+.pitch-crease-left { left: 12%; }
+.pitch-crease-right { right: 12%; }
+
+.stumps {
+  position: absolute;
+  bottom: 12px;
+  display: flex;
+  gap: 4px;
+  z-index: 2;
+}
+
+.stumps i {
+  display: block;
+  width: 4px;
+  height: 30px;
+  border-radius: 3px;
+  background: #fff4ce;
+}
+
+.bowler-stumps { left: 8%; }
+.batter-stumps { right: 8%; }
+
+/* PLAYER POSITION */
+.bowler-player,
+.batter-player {
+  position: absolute;
+  z-index: 4;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  transform: translateY(-50%);
+}
+
+.bowler-player { left: -5%; }
+.batter-player { right: -5%; }
+
+.bowler-player small,
+.batter-player small {
+  white-space: nowrap;
+  color: #17351d;
+  font-size: 9px;
+  font-weight: 1000;
+  letter-spacing: 1px;
+}
+
+/* HUMAN CHARACTER BASE */
+.cricket-character {
+  position: relative;
+  width: 82px;
+  height: 116px;
+  filter: drop-shadow(0 5px 3px #183a1c66);
+}
+
+/* HEAD AND FACE */
+.character-head {
+  position: absolute;
+  z-index: 5;
+  top: 3px;
+  left: 24px;
+  width: 37px;
+  height: 39px;
+  border-radius: 48% 48% 45% 45%;
+  background: #d99b70;
+  border: 1px solid #9c5d40;
+}
+
+.girl-head {
+  background: #e7ae8c;
+}
+
+.eye {
+  position: absolute;
+  top: 15px;
+  width: 4px;
+  height: 5px;
+  border-radius: 50%;
+  background: #26201c;
+}
+
+.eye-left { left: 9px; }
+.eye-right { right: 9px; }
+
+.smile {
+  position: absolute;
+  left: 14px;
+  top: 25px;
+  width: 10px;
+  height: 5px;
+  border-bottom: 2px solid #813e3b;
+  border-radius: 50%;
+}
+
+/* BOY HAIR */
+.boy-hair {
+  position: absolute;
+  z-index: 6;
+  left: 23px;
+  top: 0;
+  width: 39px;
+  height: 15px;
+  border-radius: 60% 50% 15% 15%;
+  background: #24201d;
+  transform: rotate(-5deg);
+}
+
+.boy-hair::after {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 8px;
+  width: 10px;
+  height: 12px;
+  background: #24201d;
+  border-radius: 70% 0 50% 0;
+}
+
+/* GIRL HAIR AND PONYTAIL */
+.girl-hair {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 22px;
+  width: 41px;
+  height: 22px;
+  border-radius: 60% 60% 20% 20%;
+  background: #29201e;
+}
+
+.girl-hair::before {
+  content: "";
+  position: absolute;
+  left: -3px;
+  top: 12px;
+  width: 9px;
+  height: 34px;
+  border-radius: 50%;
+  background: #29201e;
+}
+
+.girl-ponytail {
+  position: absolute;
+  z-index: 2;
+  left: 57px;
+  top: 13px;
+  width: 13px;
+  height: 40px;
+  border-radius: 50%;
+  background: #29201e;
+  transform: rotate(-20deg);
+}
+
+.girl-ponytail::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 1px;
+  width: 11px;
+  height: 13px;
+  border-radius: 50%;
+  background: #29201e;
+}
+
+/* NECK AND BODY */
+.character-neck {
+  position: absolute;
+  top: 37px;
+  left: 37px;
+  width: 12px;
+  height: 11px;
+  background: #d99b70;
+}
+
+.character-body {
+  position: absolute;
+  z-index: 3;
+  top: 44px;
+  left: 17px;
+  width: 50px;
+  height: 43px;
+  border-radius: 12px 12px 7px 7px;
+  clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%);
+}
+
+.boy-jersey {
+  background: linear-gradient(120deg, #1775dc, #0750a3);
+}
+
+.girl-jersey {
+  background: linear-gradient(120deg, #ff83b5, #d83e7d);
+}
+
+.jersey-number {
+  position: absolute;
+  top: 10px;
+  left: 20px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 1000;
+}
+
+/* ARMS */
+.character-arm {
+  position: absolute;
+  z-index: 2;
+  top: 48px;
+  width: 13px;
+  height: 37px;
+  border-radius: 10px;
+  background: #d99b70;
+}
+
+.boy-arm { left: 12px; transform: rotate(18deg); }
+.boy-arm-back { right: 8px; transform: rotate(-24deg); }
+
+.girl-arm { left: 12px; transform: rotate(20deg); }
+.girl-arm-back { right: 8px; transform: rotate(-28deg); }
+
+/* TROUSERS AND LEGS */
+.character-leg {
+  position: absolute;
+  z-index: 2;
+  top: 81px;
+  width: 17px;
+  height: 27px;
+  border-radius: 3px 3px 7px 7px;
+  background: #172b43;
+}
+
+.boy-leg-left,
+.girl-leg-left { left: 23px; }
+
+.boy-leg-right,
+.girl-leg-right { left: 44px; }
+
+.girl-leg-left,
+.girl-leg-right {
+  background: #24364d;
+}
+
+/* SHOES */
+.character-shoe {
+  position: absolute;
+  z-index: 3;
+  top: 103px;
+  width: 22px;
+  height: 10px;
+  border-radius: 8px 8px 4px 4px;
+  background: #fff;
+}
+
+.boy-shoe-left,
+.girl-shoe-left { left: 18px; }
+
+.boy-shoe-right,
+.girl-shoe-right { left: 42px; }
+
+/* BAT */
+.character-bat {
+  position: absolute;
+  z-index: 8;
+  top: 44px;
+  right: -8px;
+  width: 9px;
+  height: 72px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #9a5c25, #f2c078, #b87532);
+  transform: rotate(-32deg);
+  transform-origin: top center;
+}
+
+.character-bat span {
+  position: absolute;
+  top: -9px;
+  left: 2px;
+  width: 5px;
+  height: 15px;
+  border-radius: 4px;
+  background: #333;
+}
+
+/* BAT SWING */
+.girl-swing .character-bat {
+  animation: bat-swing .4s ease-in-out;
+}
+
+@keyframes bat-swing {
+  0% { transform: rotate(-32deg); }
+  45% { transform: rotate(-110deg) translateY(-5px); }
+  100% { transform: rotate(20deg); }
+}
+
+.cricket-ball {
+  position: absolute;
+  z-index: 9;
+  left: 8%;
+  top: 45%;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, #ff9a9a, #c9152b 65%, #6e0615);
+  box-shadow: 0 0 12px #ff4242;
+  animation: ball-delivery 1.25s cubic-bezier(.35,.1,.5,1) forwards;
+}
+
+.cricket-ball span {
+  position: absolute;
+  width: 2px;
+  height: 12px;
+  left: 8px;
+  top: 3px;
+  background: #fff;
+  transform: rotate(35deg);
+}
+
+@keyframes ball-delivery {
+  0% { left: 8%; top: 45%; transform: scale(.65) rotate(0); }
+  100% { left: 85%; top: 48%; transform: scale(1.15) rotate(900deg); }
+}
+
+.shot-trail {
+  position: absolute;
+  z-index: 10;
+  left: 80%;
+  top: 15%;
+  color: #fff2a8;
+  font-size: 30px;
+  animation: trail-up .8s ease-out forwards;
+}
+
+@keyframes trail-up {
+  to { transform: translate(80px, -130px) scale(1.8); opacity: 0; }
+}
+
+.ground-label {
+  position: absolute;
+  bottom: 12px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #ffffffb5;
+  font-size: 9px;
+  letter-spacing: 4px;
+}
+
+/* CONTROLS */
+.game-controls {
+  position: relative;
+  z-index: 3;
+  max-width: 700px;
+  margin: 22px auto 0;
+  text-align: center;
+}
+
+.game-message {
+  min-height: 28px;
+  color: #ffe7a1;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.action-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 14px;
+}
+
+.action-buttons button {
+  min-width: 155px;
+  padding: 15px 25px;
+  border: 0;
+  border-radius: 13px;
+  color: #102619;
+  font-size: 16px;
+  font-weight: 1000;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: transform .2s, opacity .2s, filter .2s;
+  box-shadow: 0 6px 0 #0005, 0 10px 25px #0003;
+}
+
+.action-buttons button span { margin-right: 8px; }
+
+.action-buttons button:not(:disabled):hover {
+  transform: translateY(-3px) scale(1.04);
+  filter: brightness(1.1);
+}
+
+.action-buttons button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.bowl-button {
+  background: linear-gradient(135deg, #f8d77c, #d7a83e);
+}
+
+.hit-button {
+  background: linear-gradient(135deg, #a5f3b0, #43c875);
+}
+
+.game-hint {
+  margin: 13px 0;
+  color: #d2e7d8;
+  font-size: 12px;
+}
+
+.result-label {
+  margin: 12px 0;
+  color: #ffe8a3;
+  font-size: 25px;
+  font-weight: 1000;
+  animation: result-pop .4s ease-out;
+}
+
+.result-six {
+  color: #fff2a0;
+  text-shadow: 0 0 18px #ffe56b;
+}
+
+@keyframes result-pop {
+  from { transform: scale(.5); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.reset-game-button {
+  margin-top: 5px;
+  padding: 8px 15px;
+  border: 1px solid #ffffff55;
+  border-radius: 30px;
+  color: #e5f5e9;
+  background: #ffffff12;
+  font-size: 10px;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+/* SIX CELEBRATION */
+.six-overlay {
+  position: fixed;
+  z-index: 20;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  text-align: center;
+  background: #061a0ceF;
+  animation: six-flash .28s steps(2, end) 4, six-zoom .55s ease-out;
+}
+
+.six-main-text {
+  color: #fff1a1;
+  font-size: clamp(55px, 12vw, 130px);
+  font-weight: 1000;
+  font-style: italic;
+  line-height: .95;
+  letter-spacing: -4px;
+  text-shadow: 5px 5px 0 #e56b16, 10px 10px 0 #702d0b, 0 0 40px #ffe77b;
+  animation: six-ziggle .18s infinite alternate;
+}
+
+.six-wow-text {
+  margin-top: 20px;
+  color: #fff;
+  font-size: clamp(28px, 6vw, 65px);
+  font-weight: 1000;
+  text-shadow: 0 0 25px #ffd65c;
+}
+
+.six-overlay p {
+  color: #ffe7a1;
+  font-size: 15px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.six-confetti {
+  margin-bottom: 22px;
+  color: #ffe7a1;
+  font-size: 35px;
+  letter-spacing: 8px;
+  animation: confetti-spin 1s linear infinite;
+}
+
+@keyframes six-flash {
+  0%, 100% { background-color: #061a0ceF; }
+  50% { background-color: #e5a52beF; }
+}
+
+@keyframes six-zoom {
+  from { transform: scale(.35); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes six-ziggle {
+  from { transform: rotate(-2deg) scale(1); }
+  to { transform: rotate(2deg) scale(1.06); }
+}
+
+@keyframes confetti-spin {
+  to { transform: rotate(360deg); }
+}
+
+.six-celebration {
+  animation: ground-shake .12s linear 7;
+}
+
+@keyframes ground-shake {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5px, 3px); }
+  50% { transform: translate(5px, -3px); }
+  75% { transform: translate(-3px, -2px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .cricket-game { padding: 18px 14px; }
+
+  .game-header { align-items: flex-start; }
+
+  .game-brand > span { font-size: 29px; }
+
+  .game-brand h1 { font-size: 15px; }
+
+  .game-brand small,
+  .scoreboard small {
+    font-size: 8px;
+    letter-spacing: 1px;
+  }
+
+  .scoreboard {
+    gap: 12px;
+    padding: 9px 12px;
+  }
+
+  .scoreboard strong { font-size: 19px; }
+
+  .game-title { margin-top: 28px; }
+
+  .game-title h2 { font-size: 21px; }
+
+  .cricket-ground { height: 250px; }
+
+  .pitch {
+    width: 64%;
+    left: 18%;
+    height: 112px;
+  }
+
+  .cricket-character {
+    transform: scale(.82);
+    transform-origin: center bottom;
+  }
+
+  .bowler-player { left: -7%; }
+  .batter-player { right: -7%; }
+
+  .bowler-player small,
+  .batter-player small {
+    font-size: 7px;
+  }
+
+  .action-buttons { gap: 10px; }
+
+  .action-buttons button {
+    min-width: 0;
+    flex: 1;
+    padding: 14px 10px;
+    font-size: 14px;
+  }
+
+  .game-hint { line-height: 1.6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cricket-game *,
+  .cricket-game *::before,
+  .cricket-game *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

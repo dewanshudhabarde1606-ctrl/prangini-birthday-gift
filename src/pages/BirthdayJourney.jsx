@@ -5,6 +5,9 @@ import "./BirthdayJourney.css";
 import gateVideo from "../assets/videos/birthday-gate.mp4";
 import trainInteriorVideo from "../assets/videos/intrain.mp4";
 
+import CricketIntro from "./CricketIntro";
+import CricketGame from "./CricketGame";
+
 import announcementAudio from "../assets/audio/announcement-platform.mp3";
 import whistleAudio from "../assets/audio/train-whistle.mp3";
 
@@ -83,7 +86,13 @@ function BirthdayJourney() {
   }, [scene]);
 
   // Create sound effects without external audio files
-  const playTone = (frequency, start, duration, volume = 0.12, type = "sine") => {
+  const playTone = (
+    frequency,
+    start,
+    duration,
+    volume = 0.12,
+    type = "sine"
+  ) => {
     const context = audioContextRef.current;
     if (!context) return;
 
@@ -91,13 +100,21 @@ function BirthdayJourney() {
     const gain = context.createGain();
 
     oscillator.type = type;
-    oscillator.frequency.setValueAtTime(frequency, context.currentTime + start);
+    oscillator.frequency.setValueAtTime(
+      frequency,
+      context.currentTime + start
+    );
 
-    gain.gain.setValueAtTime(0.001, context.currentTime + start);
+    gain.gain.setValueAtTime(
+      0.001,
+      context.currentTime + start
+    );
+
     gain.gain.exponentialRampToValueAtTime(
       volume,
       context.currentTime + start + 0.02
     );
+
     gain.gain.exponentialRampToValueAtTime(
       0.001,
       context.currentTime + start + duration
@@ -191,6 +208,7 @@ function BirthdayJourney() {
       <audio ref={announcementRef} src={announcementAudio} preload="auto" />
       <audio ref={whistleRef} src={whistleAudio} preload="auto" />
 
+      {/* PLATFORM SCENE */}
       {scene === "platform" && (
         <section className="platform-scene">
           <video
@@ -221,6 +239,7 @@ function BirthdayJourney() {
         </section>
       )}
 
+      {/* TRAIN JOURNEY SCENE */}
       {scene === "journey" && (
         <section className="journey-scene">
           <div className="journey-video-wrapper">
@@ -248,6 +267,7 @@ function BirthdayJourney() {
         </section>
       )}
 
+      {/* BALLOON SURPRISE SCENE */}
       {scene === "balloons" && (
         <section className="balloon-scene">
           <div className="balloon-glow balloon-glow-one" />
@@ -358,15 +378,14 @@ function BirthdayJourney() {
         </section>
       )}
 
+      {/* CRICKET INTRO SCENE */}
       {scene === "next" && (
-        <section className="next-scene">
-          <div className="next-scene-content">
-            <span>♡ THE ADVENTURE CONTINUES ♡</span>
-            <h1>A Little More Magic Awaits...</h1>
-            <p>Your next surprise is waiting to be discovered.</p>
-          </div>
-        </section>
+        <CricketIntro onPlay={() => setScene("game")} />
       )}
+
+      {/* CRICKET GAME SCENE */}
+      {scene === "game" && <CricketGame />}
+
     </main>
   );
 }
