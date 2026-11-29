@@ -377,6 +377,35 @@
   letter-spacing: 3px;
 }
 
+/* BIRTHDAY CELEBRATION NEXT BUTTON */
+
+.birthday-next-button {
+  display: block;
+  width: 100%;
+  max-width: 360px;
+  min-height: 52px;
+  margin: 25px auto 5px;
+  padding: 14px 18px;
+  border: 1px solid #f2d2bd;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #f5d6b7, #dba0a7);
+  color: #462b38;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: 0.25s ease;
+  box-shadow: 0 8px 25px rgba(219, 160, 167, 0.2);
+}
+
+.birthday-next-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgba(245, 214, 183, 0.35);
+}
+
+/* MOBILE RESPONSIVE */
+
 @media (max-width: 480px) {
   .gift-surprise-page {
     padding: 25px 12px;
@@ -408,5 +437,11 @@
 
   .gift-content h1 {
     letter-spacing: 1.5px;
+  }
+
+  .birthday-next-button {
+    font-size: 10px;
+    letter-spacing: 0.7px;
+    padding: 14px 10px;
   }
 }

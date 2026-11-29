@@ -1,0 +1,178 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+.letter-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px 20px;
+  box-sizing: border-box;
+  background: #21151c;
+}
+
+.letter-background-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.letter-video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 10, 18, 0.48);
+  z-index: 1;
+}
+
+.letter-scene-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.letter-paper {
+  position: relative;
+  width: min(550px, 100%);
+  min-height: 650px;
+  padding: 45px 48px 30px;
+  box-sizing: border-box;
+  background: linear-gradient(145deg, #fffaf0, #f8eadb);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 5px;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
+  text-align: center;
+  animation: letterAppear 1.2s ease both;
+}
+
+.letter-paper-decoration {
+  color: #c58a9d;
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.letter-eyebrow {
+  color: #b17a8c;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+
+.letter-paper h1 {
+  color: #86566c;
+  font-family: "Dancing Script", cursive;
+  font-size: clamp(40px, 5vw, 53px);
+  font-weight: 700;
+  margin: 12px 0;
+}
+
+.letter-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  color: #c58a9d;
+  font-size: 24px;
+  margin: 18px 0;
+}
+
+.letter-divider::before,
+.letter-divider::after {
+  content: "";
+  width: 75px;
+  height: 1px;
+  background: #d9b6bd;
+}
+
+/* Blank area reserved for your personal letter */
+.letter-writing-space {
+  width: 100%;
+  min-height: 320px;
+}
+
+.letter-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #e6cdd0;
+  padding-top: 15px;
+  color: #a77c89;
+  font-family: "Dancing Script", cursive;
+  font-size: 19px;
+}
+
+.letter-heart {
+  font-size: 25px;
+  color: #c87991;
+}
+
+.letter-next-button {
+  margin-top: 28px;
+  padding: 14px 28px;
+  border: 1px solid #d7a8b6;
+  border-radius: 35px;
+  background: linear-gradient(135deg, #dba8b8, #f3d6c9);
+  color: #613d4d;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.letter-next-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(174, 105, 130, 0.3);
+}
+
+@keyframes letterAppear {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .letter-page {
+    padding: 20px 14px;
+  }
+
+  .letter-scene-content {
+    justify-content: center;
+  }
+
+  .letter-paper {
+    min-height: 620px;
+    padding: 35px 22px 25px;
+  }
+
+  .letter-writing-space {
+    min-height: 310px;
+  }
+
+  .letter-eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .letter-next-button {
+    padding: 13px 22px;
+    font-size: 12px;
+  }
+}

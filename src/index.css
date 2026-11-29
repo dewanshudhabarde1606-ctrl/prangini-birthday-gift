@@ -115,3 +115,39 @@ code {
   padding: 0;
 }
 
+.music-toggle-button {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 99999;
+
+  padding: 11px 19px;
+  border: 1px solid rgba(255, 225, 190, 0.7);
+  border-radius: 30px;
+
+  background: rgba(35, 20, 35, 0.75);
+  backdrop-filter: blur(10px);
+
+  color: #ffe6c4;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.music-toggle-button:hover {
+  background: rgba(125, 65, 90, 0.9);
+  transform: scale(1.05);
+  box-shadow: 0 0 18px rgba(255, 210, 170, 0.3);
+}
+
+@media (max-width: 600px) {
+  .music-toggle-button {
+    top: 12px;
+    right: 12px;
+    padding: 9px 13px;
+    font-size: 10px;
+  }
+}

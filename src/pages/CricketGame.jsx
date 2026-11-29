@@ -3,6 +3,8 @@ import { useEffect, useRef, useState } from "react";
 import "./CricketGame.css";
 import CafeMenu from "./CafeMenu";
 
+import applauseAudio from "../assets/audio/applause.mp3";
+
 function CricketGame() {
   const [phase, setPhase] = useState("ready");
   const [screen, setScreen] = useState("game");
@@ -18,51 +20,32 @@ function CricketGame() {
   const deliveryTime = useRef(0);
   const resultTimer = useRef(null);
   const celebrationTimer = useRef(null);
+  const applauseRef = useRef(null);
 
   useEffect(() => {
     return () => {
       clearTimeout(resultTimer.current);
       clearTimeout(celebrationTimer.current);
+
+      if (applauseRef.current) {
+        applauseRef.current.pause();
+        applauseRef.current.currentTime = 0;
+      }
     };
   }, []);
 
+  // Play applause immediately when Prangini hits a SIX
   const playSixSound = () => {
-    try {
-      const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return;
+    const audio = applauseRef.current;
+    if (!audio) return;
 
-      const audio = new AudioContextClass();
-      const notes = [523, 659, 784, 1047, 1319];
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 1;
 
-      notes.forEach((frequency, index) => {
-        const oscillator = audio.createOscillator();
-        const gain = audio.createGain();
-
-        oscillator.type = "sine";
-        oscillator.frequency.value = frequency;
-
-        gain.gain.setValueAtTime(
-          0.12,
-          audio.currentTime + index * 0.12
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-          0.001,
-          audio.currentTime + index * 0.12 + 0.35
-        );
-
-        oscillator.connect(gain);
-        gain.connect(audio.destination);
-
-        oscillator.start(audio.currentTime + index * 0.12);
-        oscillator.stop(audio.currentTime + index * 0.12 + 0.4);
-      });
-
-      setTimeout(() => audio.close(), 1800);
-    } catch {
-      // Gameplay continues if audio is unavailable.
-    }
+    audio.play().catch((error) => {
+      console.error("Applause sound could not play:", error);
+    });
   };
 
   const bowlBall = () => {
@@ -114,6 +97,7 @@ function CricketGame() {
       setMessage("WHAT A SHOT! OUT OF THE PARK!");
       setCelebrate(true);
 
+      // Applause plays immediately on SIX
       playSixSound();
 
       celebrationTimer.current = setTimeout(() => {
@@ -147,6 +131,11 @@ function CricketGame() {
   const resetGame = () => {
     clearTimeout(resultTimer.current);
     clearTimeout(celebrationTimer.current);
+
+    if (applauseRef.current) {
+      applauseRef.current.pause();
+      applauseRef.current.currentTime = 0;
+    }
 
     setPhase("ready");
     setScreen("game");
@@ -218,6 +207,14 @@ function CricketGame() {
   // CRICKET GAME PAGE
   return (
     <main className={`cricket-game ${celebrate ? "six-celebration" : ""}`}>
+
+      {/* SIX APPLAUSE SOUND */}
+      <audio
+        ref={applauseRef}
+        src={applauseAudio}
+        preload="auto"
+      />
+
       <div className="stadium-lights">
         <span />
         <span />

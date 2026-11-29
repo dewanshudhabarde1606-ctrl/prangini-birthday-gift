@@ -11,6 +11,9 @@ import CricketGame from "./CricketGame";
 import announcementAudio from "../assets/audio/announcement-platform.mp3";
 import whistleAudio from "../assets/audio/train-whistle.mp3";
 
+import balloonSound13 from "../assets/audio/balloon burst 1,3.mp3";
+import balloonSound24 from "../assets/audio/baloon burst 2,4.mp3";
+
 const balloons = [
   { id: 1, compliment: "You are Sweet!", emoji: "🍭", color: "pink" },
   { id: 2, compliment: "You are Beautiful!", emoji: "🌷", color: "purple" },
@@ -37,6 +40,9 @@ function BirthdayJourney() {
   const announcementRef = useRef(null);
   const whistleRef = useRef(null);
   const audioContextRef = useRef(null);
+
+  const balloonSound13Ref = useRef(null);
+  const balloonSound24Ref = useRef(null);
 
   const [showTitle, setShowTitle] = useState(false);
   const [showEnter, setShowEnter] = useState(false);
@@ -142,13 +148,22 @@ function BirthdayJourney() {
     }
   };
 
-  const playPopSound = () => {
-    initializeAudio();
+  // Play the correct balloon MP3 immediately
+  const playBalloonSound = (id) => {
+    const audio =
+      id === 1 || id === 3
+        ? balloonSound13Ref.current
+        : balloonSound24Ref.current;
 
-    // A short bubbly pop
-    playTone(240, 0, 0.09, 0.18, "triangle");
-    playTone(150, 0.04, 0.13, 0.13, "sine");
-    playTone(650, 0.02, 0.07, 0.07, "sine");
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 1;
+
+    audio.play().catch((error) => {
+      console.error("Balloon sound playback error:", error);
+    });
   };
 
   const playCelebrationSound = () => {
@@ -187,8 +202,8 @@ function BirthdayJourney() {
   const popBalloon = (id) => {
     if (popped.includes(id)) return;
 
-    initializeAudio();
-    playPopSound();
+    // Balloon burst sound plays immediately
+    playBalloonSound(id);
 
     const updated = [...popped, id];
     setPopped(updated);
@@ -205,8 +220,29 @@ function BirthdayJourney() {
 
   return (
     <main className="birthday-journey">
-      <audio ref={announcementRef} src={announcementAudio} preload="auto" />
-      <audio ref={whistleRef} src={whistleAudio} preload="auto" />
+      <audio
+        ref={announcementRef}
+        src={announcementAudio}
+        preload="auto"
+      />
+
+      <audio
+        ref={whistleRef}
+        src={whistleAudio}
+        preload="auto"
+      />
+
+      <audio
+        ref={balloonSound13Ref}
+        src={balloonSound13}
+        preload="auto"
+      />
+
+      <audio
+        ref={balloonSound24Ref}
+        src={balloonSound24}
+        preload="auto"
+      />
 
       {/* PLATFORM SCENE */}
       {scene === "platform" && (
@@ -231,7 +267,10 @@ function BirthdayJourney() {
             )}
 
             {showEnter && (
-              <button className="enter-train-button" onClick={enterTrain}>
+              <button
+                className="enter-train-button"
+                onClick={enterTrain}
+              >
                 ENTER THE TRAIN <span>♡</span>
               </button>
             )}
@@ -253,6 +292,7 @@ function BirthdayJourney() {
               playsInline
               preload="auto"
             />
+
             <div className="journey-video-overlay" />
           </div>
 
@@ -260,7 +300,10 @@ function BirthdayJourney() {
             <span>THE JOURNEY BEGINS</span>
             <p>Enjoy the view... ♡</p>
 
-            <button className="explore-button" onClick={exploreMore}>
+            <button
+              className="explore-button"
+              onClick={exploreMore}
+            >
               EXPLORE MORE <span>✦</span>
             </button>
           </div>
@@ -361,6 +404,7 @@ function BirthdayJourney() {
                 <div className="popup-heart">♡</div>
                 <span>A LITTLE REMINDER FOR YOU</span>
                 <h2>You Are So Special!</h2>
+
                 <p>
                   Never forget how wonderful you are.
                   The world is a little more beautiful with you in it. ♡
@@ -385,7 +429,6 @@ function BirthdayJourney() {
 
       {/* CRICKET GAME SCENE */}
       {scene === "game" && <CricketGame />}
-
     </main>
   );
 }

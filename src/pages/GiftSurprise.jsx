@@ -1,11 +1,14 @@
 
 import React, { useState } from "react";
 import "./GiftSurprise.css";
+
 import giftVideo from "../assets/videos/gift-box.mp4";
 import chocolateImage from "../assets/images/dairy-milk-chocolate.png";
+import BirthdayCelebration from "./BirthdayCelebration";
 
 function GiftSurprise() {
   const [opened, setOpened] = useState(false);
+  const [showBirthday, setShowBirthday] = useState(false);
 
   const playBoom = () => {
     try {
@@ -49,6 +52,11 @@ function GiftSurprise() {
     setOpened(true);
     playBoom();
   };
+
+  // Birthday celebration screen
+  if (showBirthday) {
+    return <BirthdayCelebration />;
+  }
 
   return (
     <main className={`gift-surprise-page ${opened ? "gift-opened" : ""}`}>
@@ -155,6 +163,14 @@ function GiftSurprise() {
             <p className="gift-signature">
               A LITTLE GIFT, WITH A LOT OF THOUGHT ♡
             </p>
+
+            <button
+              type="button"
+              className="birthday-next-button"
+              onClick={() => setShowBirthday(true)}
+            >
+              NEXT: BIRTHDAY CELEBRATION 🎂 →
+            </button>
           </div>
         )}
       </div>
