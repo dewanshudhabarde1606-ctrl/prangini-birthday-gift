@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import "../styles/welcome.css";
+import "../styles/Welcome.css";
 
 import welcomeVideo from "../assets/videos/welcome-bg.mp4";
 
