@@ -1,9 +1,16 @@
 
 .cricket-game {
   min-height: 100vh;
+  min-height: 100dvh;
+  height: 100vh;
+  height: 100dvh;
+  box-sizing: border-box;
   position: relative;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: clamp(4px, 1vh, 12px);
   overflow: hidden;
-  padding: 24px 5%;
+  padding: clamp(7px, 1.8vh, 20px) clamp(8px, 3vw, 32px);
   color: #fff;
   background: radial-gradient(ellipse at 50% 45%, #176b3e 0%, #073d27 48%, #031b14 100%);
   font-family: inherit;
@@ -32,14 +39,16 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  max-width: 1150px;
-  margin: auto;
+  width: min(1150px, 100%);
+  margin: 0 auto;
+  min-width: 0;
 }
 
 .game-brand {
   display: flex;
   align-items: center;
   gap: 12px;
+  min-width: 0;
 }
 
 .game-brand > span { font-size: 38px; }
@@ -65,6 +74,7 @@
   border: 1px solid #ffffff35;
   border-radius: 14px;
   background: #001b12a8;
+  flex-shrink: 0;
 }
 
 .scoreboard strong {
@@ -85,7 +95,8 @@
   position: relative;
   z-index: 2;
   text-align: center;
-  margin: 35px 0 20px;
+  margin: 12px 0 5px;
+  min-width: 0;
 }
 
 .game-title > span {
@@ -97,7 +108,7 @@
 
 .game-title h2 {
   margin: 8px 0;
-  font-size: clamp(22px, 4vw, 38px);
+  font-size: clamp(18px, 3.5vw, 38px);
   letter-spacing: 2px;
 }
 
@@ -110,7 +121,9 @@
 .cricket-ground {
   position: relative;
   width: min(900px, 100%);
-  height: 300px;
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
   margin: 0 auto;
   overflow: hidden;
   border: 2px solid #b6d48b66;
@@ -137,7 +150,8 @@
 .pitch {
   position: absolute;
   width: 56%;
-  height: 125px;
+  height: min(125px, 42%);
+  min-height: 65px;
   left: 22%;
   top: 50%;
   transform: translateY(-50%);
@@ -222,9 +236,7 @@
   border: 1px solid #9c5d40;
 }
 
-.girl-head {
-  background: #e7ae8c;
-}
+.girl-head { background: #e7ae8c; }
 
 .eye {
   position: absolute;
@@ -391,9 +403,7 @@
 .girl-leg-right { left: 44px; }
 
 .girl-leg-left,
-.girl-leg-right {
-  background: #24364d;
-}
+.girl-leg-right { background: #24364d; }
 
 /* SHOES */
 .character-shoe {
@@ -504,35 +514,47 @@
 .game-controls {
   position: relative;
   z-index: 3;
-  max-width: 700px;
-  margin: 22px auto 0;
+  width: min(700px, 100%);
+  min-width: 0;
+  margin: 0 auto;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(3px, .7vh, 9px);
+  padding-bottom: env(safe-area-inset-bottom);
 }
 
 .game-message {
-  min-height: 28px;
+  min-height: 0;
+  margin: 0;
   color: #ffe7a1;
-  font-size: 14px;
+  font-size: clamp(10px, 1.2vw, 14px);
   font-weight: 800;
   letter-spacing: 1.5px;
+  line-height: 1.25;
 }
 
 .action-buttons {
   display: flex;
   justify-content: center;
   gap: 18px;
-  margin-top: 14px;
+  width: min(470px, 100%);
+  margin: 0 auto;
 }
 
 .action-buttons button {
-  min-width: 155px;
-  padding: 15px 25px;
+  min-width: 0;
+  flex: 1;
+  min-height: clamp(34px, 5.5vh, 50px);
+  padding: 9px 15px;
   border: 0;
   border-radius: 13px;
   color: #102619;
-  font-size: 16px;
+  font-size: clamp(10px, 1.2vw, 16px);
   font-weight: 1000;
-  letter-spacing: 2px;
+  letter-spacing: 1px;
   cursor: pointer;
   transition: transform .2s, opacity .2s, filter .2s;
   box-shadow: 0 6px 0 #0005, 0 10px 25px #0003;
@@ -559,15 +581,16 @@
 }
 
 .game-hint {
-  margin: 13px 0;
+  margin: 0;
   color: #d2e7d8;
-  font-size: 12px;
+  font-size: clamp(9px, 1vw, 12px);
+  line-height: 1.3;
 }
 
 .result-label {
-  margin: 12px 0;
+  margin: 0;
   color: #ffe8a3;
-  font-size: 25px;
+  font-size: clamp(16px, 2.2vw, 25px);
   font-weight: 1000;
   animation: result-pop .4s ease-out;
 }
@@ -583,8 +606,8 @@
 }
 
 .reset-game-button {
-  margin-top: 5px;
-  padding: 8px 15px;
+  margin: 0 auto;
+  padding: 6px 14px;
   border: 1px solid #ffffff55;
   border-radius: 30px;
   color: #e5f5e9;
@@ -592,6 +615,7 @@
   font-size: 10px;
   letter-spacing: 1px;
   cursor: pointer;
+  line-height: 1.2;
 }
 
 /* SIX CELEBRATION */
@@ -674,75 +698,6 @@
   100% { transform: translate(0, 0); }
 }
 
-/* MOBILE */
-@media (max-width: 600px) {
-  .cricket-game { padding: 18px 14px; }
-
-  .game-header { align-items: flex-start; }
-
-  .game-brand > span { font-size: 29px; }
-
-  .game-brand h1 { font-size: 15px; }
-
-  .game-brand small,
-  .scoreboard small {
-    font-size: 8px;
-    letter-spacing: 1px;
-  }
-
-  .scoreboard {
-    gap: 12px;
-    padding: 9px 12px;
-  }
-
-  .scoreboard strong { font-size: 19px; }
-
-  .game-title { margin-top: 28px; }
-
-  .game-title h2 { font-size: 21px; }
-
-  .cricket-ground { height: 250px; }
-
-  .pitch {
-    width: 64%;
-    left: 18%;
-    height: 112px;
-  }
-
-  .cricket-character {
-    transform: scale(.82);
-    transform-origin: center bottom;
-  }
-
-  .bowler-player { left: -7%; }
-  .batter-player { right: -7%; }
-
-  .bowler-player small,
-  .batter-player small {
-    font-size: 7px;
-  }
-
-  .action-buttons { gap: 10px; }
-
-  .action-buttons button {
-    min-width: 0;
-    flex: 1;
-    padding: 14px 10px;
-    font-size: 14px;
-  }
-
-  .game-hint { line-height: 1.6; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cricket-game *,
-  .cricket-game *::before,
-  .cricket-game *::after {
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-  }
-}
-
 /* NEXT BUTTON AFTER SIX */
 .six-next-button,
 .cafe-next-button {
@@ -758,6 +713,18 @@
   box-shadow: 0 5px 20px #f8d77c55;
   animation: next-button-appear .5s ease-out;
   transition: transform .2s, filter .2s;
+}
+
+.six-next-button {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  margin: 0 auto;
+  padding: 8px 22px;
+  white-space: nowrap;
+  line-height: 1.2;
+  font-size: clamp(10px, 1vw, 13px);
 }
 
 .six-next-button:hover,
@@ -778,13 +745,16 @@
 
 /* TREAT PAGE */
 .treat-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   overflow: hidden;
-  padding: 35px 18px;
+  padding: clamp(10px, 3vh, 35px) 18px;
   color: #fff7e8;
   background:
     radial-gradient(ellipse at top, #6e4a35, transparent 60%),
@@ -802,9 +772,13 @@
 
 .treat-card {
   width: min(620px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
   position: relative;
   z-index: 2;
-  padding: 42px 35px;
+  padding: clamp(15px, 4vh, 42px) clamp(15px, 4vw, 35px);
   text-align: center;
   border: 1px solid #e8c78c66;
   border-radius: 28px;
@@ -893,13 +867,16 @@
 
 /* CAFE PAGE */
 .cafe-page {
-  min-height: 100vh;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  box-sizing: border-box;
   position: relative;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px 18px;
+  padding: clamp(10px, 3vh, 35px) 18px;
   color: #fff1d8;
   background:
     linear-gradient(#24170f99, #24170fdd),
@@ -927,9 +904,12 @@
 
 .cafe-window {
   width: min(760px, 100%);
+  max-height: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+  overflow-y: auto;
   position: relative;
   z-index: 2;
-  overflow: hidden;
   border: 2px solid #d9b27c88;
   border-radius: 28px;
   background: linear-gradient(145deg, #583a28, #2d1b13);
@@ -970,6 +950,8 @@
 
 .cafe-sign {
   width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
   margin: 25px auto;
   padding: 17px 35px;
   border: 1px solid #eacb8b99;
@@ -978,9 +960,7 @@
   box-shadow: 0 0 30px #f4c87922;
 }
 
-.cafe-sign > span {
-  font-size: 34px;
-}
+.cafe-sign > span { font-size: 34px; }
 
 .cafe-sign h1 {
   margin: 8px 0;
@@ -1069,44 +1049,430 @@
   letter-spacing: 2px;
 }
 
-/* SMALL SCREEN */
-@media (max-width: 600px) {
-  .treat-card {
-    padding: 32px 20px;
+/* TABLET */
+@media (max-width: 900px) {
+  .cricket-game {
+    padding-left: 14px;
+    padding-right: 14px;
   }
 
+  .game-header { gap: 10px; }
+
+  .scoreboard {
+    gap: 14px;
+    padding: 9px 12px;
+  }
+
+  .game-title { margin-top: 8px; }
+
+  .cricket-ground { width: min(760px, 100%); }
+
+  .pitch {
+    width: 64%;
+    left: 18%;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  .cricket-game {
+    padding: 8px 10px;
+    gap: 5px;
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+
+  .game-header {
+    align-items: center;
+    gap: 7px;
+  }
+
+  .game-brand { gap: 6px; }
+
+  .game-brand > span { font-size: 27px; }
+
+  .game-brand h1 {
+    font-size: clamp(11px, 3vw, 15px);
+    letter-spacing: 1px;
+  }
+
+  .game-brand small,
+  .scoreboard small {
+    font-size: 7px;
+    letter-spacing: .5px;
+  }
+
+  .scoreboard {
+    gap: 10px;
+    padding: 6px 9px;
+  }
+
+  .scoreboard strong {
+    font-size: 17px;
+    margin-top: 2px;
+  }
+
+  .game-title { margin: 3px 0; }
+
+  .game-title > span {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+
+  .game-title h2 {
+    font-size: clamp(15px, 4vw, 21px);
+    margin: 4px 0;
+    letter-spacing: 1px;
+  }
+
+  .game-title p {
+    font-size: 10px;
+    line-height: 1.3;
+  }
+
+  .cricket-ground {
+    width: 100%;
+    min-height: 0;
+  }
+
+  .pitch {
+    width: 64%;
+    left: 18%;
+    height: 42%;
+    min-height: 65px;
+  }
+
+  .cricket-character {
+    transform: scale(.72);
+    transform-origin: center bottom;
+  }
+
+  .bowler-player { left: -7%; }
+  .batter-player { right: -7%; }
+
+  .bowler-player small,
+  .batter-player small {
+    font-size: 7px;
+    letter-spacing: 0;
+  }
+
+  .action-buttons { gap: 9px; }
+
+  .action-buttons button {
+    min-width: 0;
+    flex: 1;
+    min-height: 36px;
+    padding: 8px 6px;
+    font-size: 11px;
+    letter-spacing: .5px;
+  }
+
+  .game-hint {
+    font-size: 9px;
+    line-height: 1.25;
+  }
+
+  .six-next-button {
+    min-height: 32px;
+    padding: 7px 17px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .reset-game-button {
+    font-size: 9px;
+    padding: 5px 11px;
+  }
+
+  .treat-card { padding: 22px 16px; }
+
   .treat-trophy {
-    font-size: 54px;
+    font-size: 48px;
+    margin: 10px 0 5px;
   }
 
   .little-treat {
     gap: 12px;
-    padding: 15px;
+    padding: 13px;
   }
 
-  .little-treat > span {
-    font-size: 36px;
-  }
+  .little-treat > span { font-size: 34px; }
 
-  .cafe-content {
-    padding: 22px 17px 28px;
+  .cafe-content { padding: 15px 15px 20px; }
+
+  .cafe-stars {
+    padding-top: 12px;
+    font-size: 16px;
   }
 
   .cafe-sign {
-    padding: 15px 18px;
+    margin: 12px auto;
+    padding: 12px 15px;
   }
 
-  .cafe-sign h1 {
-    font-size: 25px;
-  }
+  .cafe-sign h1 { font-size: 24px; }
 
   .cafe-sign small {
     font-size: 7px;
-    letter-spacing: 2px;
+    letter-spacing: 1px;
+  }
+
+  .cafe-coffee-art {
+    height: 90px;
+    margin: 5px auto;
+  }
+
+  .coffee-cup { font-size: 70px; }
+
+  .cafe-content h2 { font-size: 23px; }
+
+  .cafe-content > p {
+    font-size: 12px;
+    line-height: 1.6;
   }
 
   .cafe-bottom-note {
+    margin-top: 15px;
+    padding-top: 12px;
     font-size: 8px;
     letter-spacing: 1px;
+  }
+
+  .cafe-next-button {
+    margin-top: 12px;
+    padding: 10px 20px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 380px) {
+  .cricket-game {
+    padding-left: 6px;
+    padding-right: 6px;
+    gap: 3px;
+  }
+
+  .game-brand > span { font-size: 22px; }
+
+  .game-brand h1 { font-size: 10px; }
+
+  .scoreboard {
+    gap: 6px;
+    padding: 5px 7px;
+  }
+
+  .scoreboard strong { font-size: 14px; }
+
+  .game-title h2 { font-size: 14px; }
+
+  .game-title p { font-size: 9px; }
+
+  .cricket-character { transform: scale(.58); }
+
+  .action-buttons { gap: 6px; }
+
+  .action-buttons button {
+    padding-left: 4px;
+    padding-right: 4px;
+    font-size: 9px;
+  }
+
+  .game-message { font-size: 9px; }
+
+  .six-next-button {
+    font-size: 9px;
+    padding: 6px 13px;
+  }
+
+  .treat-card { padding: 15px 11px; }
+
+  .treat-card h1 { font-size: 25px; }
+
+  .treat-main-message {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .little-treat { padding: 10px; }
+
+  .cafe-content { padding: 12px 10px 16px; }
+
+  .cafe-sign h1 { font-size: 21px; }
+
+  .cafe-content h2 { font-size: 20px; }
+}
+
+/* SHORT LAPTOPS AND LANDSCAPE PHONES */
+@media (max-height: 700px) {
+  .cricket-game {
+    padding-top: 5px;
+    padding-bottom: 5px;
+    gap: 3px;
+  }
+
+  .game-title { margin: 2px 0; }
+
+  .game-title > span { font-size: 8px; }
+
+  .game-title h2 {
+    font-size: clamp(14px, 2.2vw, 23px);
+    margin: 3px 0;
+  }
+
+  .game-title p { font-size: 9px; }
+
+  .game-controls { gap: 3px; }
+
+  .action-buttons button {
+    min-height: 30px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+  }
+
+  .game-hint { font-size: 8px; }
+
+  .six-next-button {
+    min-height: 28px;
+    padding: 5px 14px;
+  }
+
+  .reset-game-button {
+    font-size: 8px;
+    padding: 3px 9px;
+  }
+
+  .treat-card { padding-top: 12px; padding-bottom: 12px; }
+
+  .treat-trophy {
+    margin: 5px 0;
+    font-size: 36px;
+  }
+
+  .treat-divider { margin: 8px 0; }
+
+  .little-treat { padding: 9px; }
+
+  .treat-footer { margin-top: 10px; }
+
+  .cafe-content { padding-top: 8px; padding-bottom: 10px; }
+
+  .cafe-stars,
+  .cafe-eyebrow,
+  .cafe-bottom-note { display: none; }
+
+  .cafe-sign {
+    margin: 6px auto;
+    padding: 7px 12px;
+  }
+
+  .cafe-coffee-art {
+    height: 60px;
+    margin: 2px auto;
+  }
+
+  .coffee-cup { font-size: 52px; }
+
+  .cafe-content h2 { margin: 4px 0; }
+
+  .cafe-content > p {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+}
+
+/* EXTRA SHORT SCREENS */
+@media (max-height: 500px) {
+  .cricket-game {
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    gap: 2px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+  }
+
+  .game-header { gap: 5px; }
+
+  .game-brand > span { font-size: 20px; }
+
+  .game-brand h1 { font-size: 10px; }
+
+  .scoreboard { padding: 3px 7px; }
+
+  .scoreboard strong { font-size: 13px; }
+
+  .game-title > span,
+  .game-title p { display: none; }
+
+  .game-title h2 {
+    font-size: 13px;
+    margin: 1px 0;
+  }
+
+  .game-controls { gap: 2px; }
+
+  .game-message { font-size: 8px; }
+
+  .game-hint { display: none; }
+
+  .action-buttons button {
+    min-height: 26px;
+    padding: 3px 6px;
+    font-size: 9px;
+  }
+
+  .six-next-button {
+    min-height: 24px;
+    padding: 4px 12px;
+    font-size: 9px;
+  }
+
+  .reset-game-button { padding: 2px 8px; }
+
+  .treat-card { padding: 8px 12px; }
+
+  .treat-kicker { font-size: 8px; }
+
+  .treat-trophy { font-size: 27px; margin: 2px; }
+
+  .treat-card h1 { font-size: 21px; margin: 5px 0; }
+
+  .treat-main-message {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .little-treat { padding: 6px; }
+
+  .little-treat > span { font-size: 25px; }
+
+  .little-treat h2 { font-size: 11px; }
+
+  .little-treat p {
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .cafe-content { padding: 5px 10px; }
+
+  .cafe-sign { margin: 3px auto; padding: 4px 10px; }
+
+  .cafe-sign > span { font-size: 22px; }
+
+  .cafe-sign h1 { font-size: 19px; margin: 3px 0; }
+
+  .cafe-coffee-art { height: 42px; }
+
+  .coffee-cup { font-size: 38px; }
+
+  .cafe-content h2 { font-size: 17px; }
+
+  .cafe-content > p { font-size: 9px; }
+}
+
+/* REDUCED MOTION */
+@media (prefers-reduced-motion: reduce) {
+  .cricket-game *,
+  .cricket-game *::before,
+  .cricket-game *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }

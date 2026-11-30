@@ -19,8 +19,8 @@ function CricketIntro({ onPlay }) {
 
       <div className="cricket-scoreboard">
         <span>THE BIG MATCH</span>
-        <strong>01 <i>—</i> 04</strong>
-        <small>YOUR SPECIAL CHALLENGE</small>
+        <strong>01 <i>— 12</i></strong>
+        <small>VERY SPECIAL DAY</small>
       </div>
 
       <div className="cricket-pitch">

@@ -194,8 +194,22 @@ function BirthdayJourney() {
     playTone(783.99, 0.95, 1.1, 0.045, "triangle");
   };
 
-  const enterTrain = () => {
+  // ENTER THE TRAIN: Start background music after button click
+  const enterTrain = async () => {
     setScene("journey");
+
+    const backgroundMusic = document.getElementById(
+      "website-background-music"
+    );
+
+    if (backgroundMusic) {
+      try {
+        backgroundMusic.volume = 0.5;
+        await backgroundMusic.play();
+      } catch (error) {
+        console.error("Website music playback error:", error);
+      }
+    }
   };
 
   const exploreMore = () => {

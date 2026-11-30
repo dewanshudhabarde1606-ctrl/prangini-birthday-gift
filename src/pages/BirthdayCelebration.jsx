@@ -29,10 +29,11 @@ function BirthdayCelebration() {
     setScene("cake");
   };
 
-  // Stop website background music when candles are blown
-  const blowCandles = () => {
+  // Start birthday music immediately after blowing candles
+  const blowCandles = async () => {
     if (blown) return;
 
+    // Stop website background music
     const welcomeMusic = document.getElementById(
       "website-background-music"
     );
@@ -44,17 +45,7 @@ function BirthdayCelebration() {
 
     setBlown(true);
 
-    blowTimerRef.current = window.setTimeout(() => {
-      setShowCutButton(true);
-    }, 1600);
-  };
-
-  // Start birthday music after cutting the cake
-  const cutCake = async () => {
-    if (!showCutButton) return;
-
-    setScene("celebration");
-
+    // Play birthday music
     try {
       if (musicRef.current) {
         musicRef.current.currentTime = 0;
@@ -65,6 +56,18 @@ function BirthdayCelebration() {
       console.error("Birthday music could not play:", error);
       setMusicError(true);
     }
+
+    // Show cake cutting button after animation
+    blowTimerRef.current = window.setTimeout(() => {
+      setShowCutButton(true);
+    }, 1600);
+  };
+
+  // Cake cutting: music continues without restarting
+  const cutCake = () => {
+    if (!showCutButton) return;
+
+    setScene("celebration");
   };
 
   // Retry birthday music if browser blocks playback
@@ -81,7 +84,7 @@ function BirthdayCelebration() {
     }
   };
 
-  // Stop birthday music before opening letter
+  // Stop birthday music only when opening the next surprise
   const openLetterPage = () => {
     if (musicRef.current) {
       musicRef.current.pause();
