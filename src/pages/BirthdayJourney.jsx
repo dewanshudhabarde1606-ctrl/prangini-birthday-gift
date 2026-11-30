@@ -80,16 +80,18 @@ function BirthdayJourney() {
     };
   }, []);
 
-  useEffect(() => {
-    if (scene !== "journey") return;
+ useEffect(() => {
+  if (scene === "cake") {
+    const welcomeMusic = document.getElementById(
+      "website-background-music"
+    );
 
-    const video = interiorVideoRef.current;
-
-    if (video) {
-      video.currentTime = 0;
-      video.play().catch(() => {});
+    if (welcomeMusic) {
+      welcomeMusic.pause();
+      welcomeMusic.currentTime = 0;
     }
-  }, [scene]);
+  }
+}, [scene]);
 
   // Create sound effects without external audio files
   const playTone = (

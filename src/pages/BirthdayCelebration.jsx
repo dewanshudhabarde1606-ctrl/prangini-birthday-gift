@@ -3,19 +3,19 @@ import React, { useRef, useState, useEffect } from "react";
 import "./BirthdayCelebration.css";
 
 import birthdayVideo from "../assets/videos/birthday-theme.mp4";
-import cakeCutVideo from "../assets/videos/cake-cut.mp4";
-import birthdayMusic from "../assets/music/happy-birthday.mp3";
+import birthdayMusic from "../assets/music/birthday-music.mp3";
 import LetterPage from "./LetterPage";
 
 function BirthdayCelebration() {
   const [scene, setScene] = useState("welcome");
   const [blown, setBlown] = useState(false);
+  const [showCutButton, setShowCutButton] = useState(false);
   const [musicError, setMusicError] = useState(false);
   const [showLetter, setShowLetter] = useState(false);
 
   const musicRef = useRef(null);
+  const blowTimerRef = useRef(null);
 
-  // Stop Welcome background music when this page opens
   useEffect(() => {
     const welcomeMusic = document.getElementById(
       "website-background-music"
@@ -25,31 +25,58 @@ function BirthdayCelebration() {
       welcomeMusic.pause();
       welcomeMusic.currentTime = 0;
     }
+
+    return () => {
+      if (blowTimerRef.current) {
+        window.clearTimeout(blowTimerRef.current);
+      }
+    };
   }, []);
 
   const startBirthday = () => {
     setScene("cake");
   };
 
-  const blowCandles = async () => {
+  const blowCandles = () => {
     if (blown) return;
 
     setBlown(true);
+
+    blowTimerRef.current = window.setTimeout(() => {
+      setShowCutButton(true);
+    }, 1600);
+  };
+
+  const cutCake = async () => {
+    if (!showCutButton) return;
+
     setScene("celebration");
 
-    if (musicRef.current) {
-      try {
+    try {
+      if (musicRef.current) {
         musicRef.current.currentTime = 0;
         await musicRef.current.play();
         setMusicError(false);
-      } catch (error) {
-        console.error("Birthday music could not play:", error);
-        setMusicError(true);
       }
+    } catch (error) {
+      console.error("Birthday music could not play:", error);
+      setMusicError(true);
     }
   };
 
-  // Stop birthday music when leaving this page
+  const playBirthdayMusic = async () => {
+    try {
+      if (musicRef.current) {
+        musicRef.current.currentTime = 0;
+        await musicRef.current.play();
+        setMusicError(false);
+      }
+    } catch (error) {
+      console.error("Birthday music could not play:", error);
+      setMusicError(true);
+    }
+  };
+
   const openLetterPage = () => {
     if (musicRef.current) {
       musicRef.current.pause();
@@ -72,9 +99,8 @@ function BirthdayCelebration() {
       />
 
       <video
-        key={scene === "celebration" ? "cake-cut" : "birthday-theme"}
         className="birthday-background-video"
-        src={scene === "celebration" ? cakeCutVideo : birthdayVideo}
+        src={birthdayVideo}
         autoPlay
         muted
         loop
@@ -85,10 +111,12 @@ function BirthdayCelebration() {
 
       {scene === "welcome" && (
         <section className="birthday-content birthday-welcome">
-          <div className="birthday-stars">✦　✧　♡　✧　✦</div>
+          <div className="birthday-stars">
+            ✦　✧　♡　✧　✦
+          </div>
 
           <p className="birthday-eyebrow">
-            A DAY MADE JUST FOR YOU
+            1ST DECEMBER • A DAY MADE JUST FOR YOU
           </p>
 
           <h1>
@@ -97,8 +125,10 @@ function BirthdayCelebration() {
             <span>BIRTHDAY TIME!</span>
           </h1>
 
-          <p className="birthday-subtitle">
-            A special day for a truly special person.
+          <p className="birthday-subtitle december-message">
+            They say December is the month of magic…
+            <br />
+            I guess it begins with your birthday. ♡
           </p>
 
           <div className="birthday-balloons">
@@ -108,6 +138,7 @@ function BirthdayCelebration() {
           </div>
 
           <button
+            type="button"
             className="birthday-main-button"
             onClick={startBirthday}
           >
@@ -119,27 +150,36 @@ function BirthdayCelebration() {
       {scene === "cake" && (
         <section className="birthday-content cake-scene">
           <p className="birthday-eyebrow">
-            A LITTLE WISH FOR YOU
+            {blown
+              ? "A WISH MADE WITH YOUR HEART ♡"
+              : "A LITTLE WISH FOR YOU"}
           </p>
 
-          <h1 className="cake-heading">
-            MAKE A WISH!
+          <h1 className={`cake-heading ${blown ? "candle-out-heading" : ""}`}>
+            {blown ? "WISHES DO COME TRUE!" : "MAKE A WISH!"}
           </h1>
 
-          <p className="birthday-subtitle">
-            Close your eyes, make a wish and let your heart speak.
+          <p className="birthday-subtitle cake-description">
+            {blown
+              ? "May all the beautiful things you wish for find their way to you."
+              : "Close your eyes, make a wish and let your heart speak."}
           </p>
 
           <div className={`birthday-cake ${blown ? "candles-out" : ""}`}>
             <div className="cake-candles">
-              <div className="candle">
+              <div className="candle candle-one">
                 <span className="flame" />
+                <span className="candle-smoke" />
               </div>
-              <div className="candle">
+
+              <div className="candle candle-two">
                 <span className="flame" />
+                <span className="candle-smoke" />
               </div>
-              <div className="candle">
+
+              <div className="candle candle-three">
                 <span className="flame" />
+                <span className="candle-smoke" />
               </div>
             </div>
 
@@ -155,16 +195,43 @@ function BirthdayCelebration() {
             <div className="cake-plate" />
           </div>
 
-          <button
-            className="birthday-main-button blow-button"
-            onClick={blowCandles}
-          >
-            BLOW THE CANDLES 🕯️
-          </button>
+          {!blown ? (
+            <div className="cake-action-area">
+              <button
+                type="button"
+                className="birthday-main-button blow-button"
+                onClick={blowCandles}
+              >
+                BLOW THE CANDLES 🕯️
+              </button>
 
-          <p className="cake-hint">
-            Make your wish... this moment is yours. ♡
-          </p>
+              <p className="cake-hint">
+                Make your wish... this moment is yours. ♡
+              </p>
+            </div>
+          ) : (
+            <div className="cake-action-area cake-cut-prompt">
+              {!showCutButton ? (
+                <p className="cake-hint">
+                  ✨ Your wish is in the universe...
+                </p>
+              ) : (
+                <>
+                  <p className="cake-hint">
+                    Now it's time for the sweetest part! ♡
+                  </p>
+
+                  <button
+                    type="button"
+                    className="birthday-main-button cut-cake-button"
+                    onClick={cutCake}
+                  >
+                    CUT THE CAKE! 🎂
+                  </button>
+                </>
+              )}
+            </div>
+          )}
         </section>
       )}
 
@@ -181,7 +248,7 @@ function BirthdayCelebration() {
           <h1>
             HAPPY
             <br />
-            <span>BIRTHDAY!</span>
+            <span>BIRTHDAY! PRANGINI</span>
           </h1>
 
           <p className="birthday-subtitle">
@@ -189,25 +256,15 @@ function BirthdayCelebration() {
             laughter and beautiful moments.
           </p>
 
-          <div className="final-birthday-cake">🎂</div>
-
-          {musicError && (
-            <p className="birthday-audio-error">
-              Tap below to play your birthday music.
-            </p>
-          )}
+          <div className="final-birthday-cake">
+            🎂
+          </div>
 
           {musicError && (
             <button
+              type="button"
               className="birthday-main-button"
-              onClick={async () => {
-                try {
-                  await musicRef.current?.play();
-                  setMusicError(false);
-                } catch (error) {
-                  console.error("Birthday music could not play:", error);
-                }
-              }}
+              onClick={playBirthdayMusic}
             >
               PLAY BIRTHDAY MUSIC ♫
             </button>

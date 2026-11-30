@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import "./../styles/Welcome.css";
 import welcomeVideo from "../assets/videos/welcome-bg.mp4";
@@ -28,15 +27,17 @@ function Welcome({ onYes }) {
       <div className="welcome-overlay" />
 
       <section className="welcome-content">
-        <p className="welcome-small-text">A LITTLE SURPRISE ♡</p>
-
-        <h1>Hello Dear,</h1>
-
-        <p className="welcome-description">
-          This is a small effort for you
+        <p className="welcome-small-text">
+          A SECRET AWAITS YOU ✨
         </p>
 
-        <h2>Want to look at your gift?</h2>
+        <h1>Hey, Prangini!</h1>
+
+        <p className="welcome-description">
+          I've been waiting to show you something...
+        </p>
+
+        <h2>Curious to find out?</h2>
 
         <div className="welcome-buttons">
           <button
@@ -44,7 +45,7 @@ function Welcome({ onYes }) {
             onClick={handleYes}
             disabled={yesClicked}
           >
-            YES ♡
+            I'M READY ♡
           </button>
 
           <button
@@ -57,8 +58,8 @@ function Welcome({ onYes }) {
 
         {noClicked && (
           <div className="welcome-no-message">
-            <p>No? Explore this journey! 🥺😭</p>
-            <span>Don't break my little heart!</span>
+            <p>Aww, don't say no just yet! 🥺</p>
+            <span>A little surprise is waiting for you ♡</span>
           </div>
         )}
       </section>

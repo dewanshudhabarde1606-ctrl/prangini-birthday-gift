@@ -1,16 +1,22 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+}
 
 .letter-page {
-  position: relative;
+  position: fixed;
+  inset: 0;
   width: 100%;
-  min-height: 100vh;
-  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 35px 20px;
-  box-sizing: border-box;
-  background: #21151c;
+  overflow: hidden;
+  padding: 20px;
+  isolation: isolate;
+  z-index: 10000;
+  font-family: Georgia, "Times New Roman", serif;
 }
 
 .letter-background-video {
@@ -19,160 +25,276 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  z-index: 0;
+  z-index: -2;
 }
 
 .letter-video-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(20, 10, 18, 0.48);
-  z-index: 1;
+  background: rgba(15, 10, 20, 0.55);
+  z-index: -1;
 }
 
 .letter-scene-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
+   width: 100%;
+  height: 100%;
+  max-width: none;
   display: flex;
-  justify-content: flex-end;
   align-items: center;
-  max-width: 1200px;
-  margin: auto;
+  justify-content: flex-end;
+  padding-right: 6%;
+  margin: 0;
 }
 
 .letter-paper {
+  width: 100%;
+  height: min(88vh, 820px);
+  height: min(88dvh, 820px);
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 42px 26px;
+  overflow: hidden;
   position: relative;
-  width: min(550px, 100%);
-  min-height: 650px;
-  padding: 45px 48px 30px;
-  box-sizing: border-box;
-  background: linear-gradient(145deg, #fffaf0, #f8eadb);
-  border: 1px solid rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.65);
   border-radius: 5px;
-  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.35);
-  text-align: center;
-  animation: letterAppear 1.2s ease both;
+  width: min(650px, 55vw);
+  height: min(88vh, 820px);
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 252, 244, 0.98),
+      rgba(248, 237, 218, 0.97)
+    );
+  box-shadow:
+    0 20px 70px rgba(0, 0, 0, 0.35),
+    inset 0 0 35px rgba(160, 115, 65, 0.08);
+  color: #49362e;
 }
 
 .letter-paper-decoration {
-  color: #c58a9d;
-  font-size: 30px;
-  margin-bottom: 12px;
+  position: absolute;
+  top: 13px;
+  right: 22px;
+  font-size: 27px;
+  color: #b58a72;
 }
 
 .letter-eyebrow {
-  color: #b17a8c;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 12px;
+  margin: 4px 0 10px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
   letter-spacing: 3px;
-  font-weight: 600;
+  color: #a17b68;
 }
 
 .letter-paper h1 {
-  color: #86566c;
-  font-family: "Dancing Script", cursive;
-  font-size: clamp(40px, 5vw, 53px);
-  font-weight: 700;
-  margin: 12px 0;
+  margin: 0;
+  text-align: center;
+  font-size: clamp(25px, 4vw, 36px);
+  font-weight: 500;
+  color: #604237;
 }
 
 .letter-divider {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 15px;
-  color: #c58a9d;
-  font-size: 24px;
-  margin: 18px 0;
+  margin: 13px 0 18px;
+  color: #b77b78;
 }
 
 .letter-divider::before,
 .letter-divider::after {
   content: "";
-  width: 75px;
+  width: 65px;
   height: 1px;
-  background: #d9b6bd;
+  margin: 0 12px;
+  background: #cdb3a0;
 }
 
-/* Blank area reserved for your personal letter */
-.letter-writing-space {
-  width: 100%;
-  min-height: 320px;
+.letter-divider span {
+  font-size: 20px;
+}
+
+.letter-scroll-area {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 15px 12px 4px;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c19b83 transparent;
+}
+
+.letter-scroll-area::-webkit-scrollbar {
+  width: 6px;
+}
+
+.letter-scroll-area::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.letter-scroll-area::-webkit-scrollbar-thumb {
+  background: #c19b83;
+  border-radius: 10px;
+}
+
+.letter-message {
+  font-size: 15px;
+  line-height: 1.85;
+  color: #59453b;
+  text-align: left;
+}
+
+.letter-message p {
+  margin: 0 0 17px;
+}
+
+.letter-message .letter-greeting {
+  font-size: 20px;
+  font-weight: 600;
+  color: #765346;
+  margin-bottom: 18px;
+}
+
+.letter-message .letter-ending {
+  margin-top: 25px;
+  text-align: right;
+  font-style: italic;
+  font-size: 17px;
+  color: #966c68;
 }
 
 .letter-bottom {
+  flex-shrink: 0;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top: 1px solid #e6cdd0;
-  padding-top: 15px;
-  color: #a77c89;
-  font-family: "Dancing Script", cursive;
-  font-size: 19px;
+  padding: 13px 4px 12px;
+  margin-top: 5px;
+  border-top: 1px solid rgba(160, 120, 95, 0.25);
+  color: #a18170;
+  font-size: 12px;
+  font-style: italic;
 }
 
 .letter-heart {
-  font-size: 25px;
-  color: #c87991;
+  font-size: 22px;
+  color: #c17b83;
 }
 
 .letter-next-button {
-  margin-top: 28px;
-  padding: 14px 28px;
-  border: 1px solid #d7a8b6;
-  border-radius: 35px;
-  background: linear-gradient(135deg, #dba8b8, #f3d6c9);
-  color: #613d4d;
-  font-family: "Cormorant Garamond", serif;
-  font-size: 14px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  flex-shrink: 0;
+  align-self: center;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 30px;
+  margin-top: 5px;
+  background: linear-gradient(135deg, #9c6868, #bd8580);
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
   cursor: pointer;
-  transition: all 0.35s ease;
+  box-shadow: 0 5px 18px rgba(130, 75, 75, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 .letter-next-button:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 8px 25px rgba(174, 105, 130, 0.3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(130, 75, 75, 0.3);
 }
 
-@keyframes letterAppear {
-  from {
-    opacity: 0;
-    transform: translateY(35px) scale(0.97);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@media (max-width: 600px) {
+/* Tablet */
+@media (max-width: 768px) {
   .letter-page {
-    padding: 20px 14px;
-  }
-
-  .letter-scene-content {
-    justify-content: center;
+    padding: 14px;
   }
 
   .letter-paper {
-    min-height: 620px;
-    padding: 35px 22px 25px;
+    height: 90vh;
+    height: 90dvh;
+    padding: 28px 25px 20px;
   }
 
-  .letter-writing-space {
-    min-height: 310px;
+  .letter-message {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .letter-page {
+    padding: 10px;
+  }
+
+  .letter-paper {
+    height: 94vh;
+    height: 94dvh;
+    padding: 27px 17px 17px;
   }
 
   .letter-eyebrow {
-    font-size: 10px;
+    font-size: 9px;
     letter-spacing: 2px;
   }
 
+  .letter-paper h1 {
+    font-size: 25px;
+  }
+
+  .letter-divider {
+    margin: 10px 0 13px;
+  }
+
+  .letter-scroll-area {
+    padding-right: 9px;
+  }
+
+  .letter-message {
+    font-size: 13.5px;
+    line-height: 1.8;
+  }
+
+  .letter-message .letter-greeting {
+    font-size: 18px;
+  }
+
+  .letter-message p {
+    margin-bottom: 14px;
+  }
+
+  .letter-bottom {
+    padding: 10px 3px;
+  }
+
   .letter-next-button {
-    padding: 13px 22px;
-    font-size: 12px;
+    width: 100%;
+    padding: 13px 20px;
+  }
+}
+
+/* Short laptop screens */
+@media (max-height: 650px) {
+  .letter-paper {
+    height: 96vh;
+    height: 96dvh;
+    padding-top: 17px;
+    padding-bottom: 12px;
+  }
+
+  .letter-divider {
+    margin: 7px 0 10px;
+  }
+
+  .letter-message {
+    line-height: 1.65;
+  }
+
+  .letter-message p {
+    margin-bottom: 12px;
   }
 }

@@ -1,6 +1,6 @@
 
 /* =========================================
-   THE LITTLE CAFE - PREMIUM CAFE EXPERIENCE
+   THE LITTLE CAFE - RESPONSIVE EXPERIENCE
 ========================================= */
 
 .cafe-menu-page,
@@ -11,10 +11,13 @@
 .cafe-menu-page {
   width: 100%;
   min-height: 100vh;
-  padding: 22px 16px 35px;
+  min-height: 100svh;
+  padding: clamp(10px, 2.5vh, 22px) 14px;
+
   display: flex;
   justify-content: center;
   align-items: flex-start;
+
   overflow-x: hidden;
   overflow-y: auto;
 
@@ -31,16 +34,17 @@
 
 .cafe-menu-card {
   width: 100%;
-  max-width: 650px;
+  max-width: 620px;
   margin: 0 auto;
-  padding: 25px 30px 18px;
+
+  padding: clamp(15px, 2.5vh, 23px) clamp(15px, 3vw, 28px);
 
   background: linear-gradient(145deg, #fffaf3, #fff4e8);
   border: 1px solid rgba(218, 180, 143, 0.7);
-  border-radius: 24px;
+  border-radius: 22px;
 
   box-shadow:
-    0 25px 65px rgba(0, 0, 0, 0.3),
+    0 20px 55px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 #ffffff;
 
   text-align: center;
@@ -52,7 +56,7 @@
 @keyframes cafeEntrance {
   from {
     opacity: 0;
-    transform: translateY(22px);
+    transform: translateY(18px);
   }
   to {
     opacity: 1;
@@ -63,16 +67,20 @@
 /* COFFEE CUP */
 
 .cafe-top-icon {
-  font-size: 38px;
-  margin-bottom: 7px;
+  font-size: clamp(25px, 4vh, 34px);
+  margin-bottom: 3px;
   display: inline-block;
   filter: drop-shadow(0 5px 5px rgba(94, 55, 33, 0.15));
   animation: cupFloat 3s ease-in-out infinite;
 }
 
 @keyframes cupFloat {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-6px) rotate(3deg); }
+  0%, 100% {
+    transform: translateY(0) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(3deg);
+  }
 }
 
 /* HEADER */
@@ -80,31 +88,31 @@
 .cafe-eyebrow {
   font-family: Arial, sans-serif;
   font-size: 9px;
-  letter-spacing: 4px;
+  letter-spacing: 3.5px;
   color: #ad7951;
   font-weight: bold;
-  margin: 4px 0 8px;
+  margin: 3px 0 6px;
 }
 
 .cafe-menu-card h1 {
-  font-size: clamp(29px, 5vw, 42px);
-  letter-spacing: 2.5px;
-  margin: 7px 0;
+  font-size: clamp(27px, 4vw, 39px);
+  letter-spacing: 2px;
+  margin: 5px 0;
   color: #613b27;
 }
 
 .cafe-intro {
   color: #8b6955;
-  line-height: 1.65;
-  font-size: 14px;
-  margin: 9px 0;
+  line-height: 1.5;
+  font-size: 13px;
+  margin: 6px 0;
 }
 
 /* DIVIDER */
 
 .cafe-divider {
-  width: 230px;
-  margin: 17px auto;
+  width: min(220px, 70%);
+  margin: 11px auto;
   color: #b8885f;
   border-bottom: 1px solid #e7cdb1;
   line-height: 0;
@@ -118,24 +126,24 @@
 /* SECTION TITLE */
 
 .cafe-menu-card h2 {
-  font-size: 23px;
+  font-size: clamp(19px, 2.5vw, 22px);
   color: #633f2b;
-  margin: 8px 0 5px;
+  margin: 6px 0 4px;
 }
 
 .cafe-instruction {
-  font-size: 12px;
+  font-size: 11px;
   color: #9a7861;
-  margin: 0 0 15px;
+  margin: 0 0 11px;
 }
 
-/* COFFEE CARDS */
+/* COFFEE OPTIONS */
 
 .coffee-options {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
 }
 
 .coffee-option {
@@ -143,12 +151,12 @@
   -webkit-appearance: none;
 
   width: 100%;
-  min-height: 64px;
-  padding: 10px 15px;
+  min-height: 57px;
+  padding: 8px 13px;
 
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 
   border: 1px solid #ead6c2;
   border-radius: 13px;
@@ -179,8 +187,8 @@
 }
 
 .coffee-emoji {
-  min-width: 38px;
-  font-size: 30px;
+  min-width: 35px;
+  font-size: 27px;
   text-align: center;
 }
 
@@ -189,12 +197,12 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .coffee-details strong {
   font-family: Arial, sans-serif;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   color: #573b2b;
 }
@@ -206,7 +214,7 @@
 }
 
 .coffee-check {
-  font-size: 22px;
+  font-size: 21px;
   color: #a8754d;
 }
 
@@ -214,8 +222,8 @@
 
 .coffee-confirmation {
   width: 100%;
-  margin-top: 17px;
-  padding: 15px 18px 17px;
+  margin-top: 13px;
+  padding: 12px 15px 14px;
 
   background: linear-gradient(135deg, #f4e4d2, #f8eadb);
   border: 1px solid #ead2b8;
@@ -230,7 +238,7 @@
 @keyframes choiceAppear {
   from {
     opacity: 0;
-    transform: translateY(10px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
@@ -240,43 +248,43 @@
 
 .confirmation-heart {
   color: #ae6c60;
-  font-size: 23px;
-  margin-bottom: 2px;
+  font-size: 21px;
+  margin-bottom: 1px;
 }
 
 .coffee-confirmation h3 {
   color: #65402b;
-  font-size: 20px;
-  margin: 3px 0 5px;
+  font-size: 19px;
+  margin: 2px 0 4px;
 }
 
 .coffee-confirmation p {
   color: #82614b;
-  font-size: 12px;
-  line-height: 1.55;
-  margin: 4px 0;
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 3px 0;
 }
 
 .coffee-confirmation .coffee-date-message {
   color: #a36b59;
   font-style: italic;
-  margin: 7px 0 12px;
+  margin: 5px 0 10px;
 }
 
-/* NEXT SURPRISE */
+/* NEXT SURPRISE BUTTON */
 
 .coffee-gift-button {
   appearance: none;
   -webkit-appearance: none;
 
   width: 100%;
-  min-height: 48px;
-  padding: 12px 16px;
+  min-height: 44px;
+  padding: 10px 14px;
 
   display: flex !important;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: 9px;
 
   border: 1px solid #c49b75;
   border-radius: 30px;
@@ -285,9 +293,9 @@
   color: #fff9f0;
 
   font-family: Arial, sans-serif;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: bold;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
 
   cursor: pointer;
   position: relative;
@@ -305,86 +313,143 @@
 }
 
 .coffee-gift-button span {
-  font-size: 17px;
+  font-size: 16px;
 }
 
 .gift-button-hint {
   font-size: 10px !important;
   font-style: italic;
   color: #a08069 !important;
-  margin: 7px 0 0 !important;
+  margin: 6px 0 0 !important;
 }
 
 /* FOOTER */
 
 .cafe-footer {
-  margin-top: 16px;
+  margin-top: 11px;
   color: #ae8a6e;
   font-family: Arial, sans-serif;
   font-size: 8px;
-  letter-spacing: 2.5px;
-  line-height: 1.6;
+  letter-spacing: 2px;
+  line-height: 1.5;
 }
 
-/* DESKTOP HEIGHT ADJUSTMENT */
+/* SHORT LAPTOP / SMALL HEIGHT */
 
-@media (min-width: 600px) and (max-height: 850px) {
+@media (min-width: 600px) and (max-height: 800px) {
   .cafe-menu-page {
-    padding-top: 12px;
+    padding-top: 9px;
+    padding-bottom: 12px;
   }
 
   .cafe-menu-card {
-    padding-top: 17px;
-    padding-bottom: 14px;
+    padding-top: 12px;
+    padding-bottom: 11px;
   }
 
   .cafe-top-icon {
-    font-size: 30px;
-    margin-bottom: 3px;
+    font-size: 25px;
   }
 
   .cafe-divider {
-    margin: 12px auto;
+    margin: 8px auto;
   }
 
   .coffee-option {
-    min-height: 57px;
+    min-height: 51px;
+  }
+
+  .coffee-confirmation {
+    margin-top: 10px;
+    padding-top: 9px;
+    padding-bottom: 10px;
+  }
+
+  .cafe-footer {
+    margin-top: 8px;
   }
 }
 
 /* MOBILE */
 
-@media (max-width: 480px) {
+@media (max-width: 600px) {
   .cafe-menu-page {
-    padding: 15px 10px 25px;
+    padding: 12px 10px 20px;
+    align-items: flex-start;
   }
 
   .cafe-menu-card {
-    padding: 23px 15px 17px;
+    max-width: 440px;
+    padding: 18px 14px 15px;
     border-radius: 19px;
   }
 
   .cafe-menu-card h1 {
-    font-size: 28px;
+    font-size: clamp(25px, 7vw, 32px);
     letter-spacing: 1px;
   }
 
-  .coffee-option {
-    min-height: 60px;
-    padding: 10px;
-    gap: 9px;
-  }
-
-  .coffee-details strong {
+  .cafe-intro {
     font-size: 12px;
   }
 
+  .coffee-option {
+    min-height: 56px;
+    padding: 8px 10px;
+    gap: 9px;
+  }
+
+  .coffee-emoji {
+    min-width: 32px;
+    font-size: 25px;
+  }
+
+  .coffee-details strong {
+    font-size: 11px;
+  }
+
   .coffee-details small {
-    font-size: 10px;
+    font-size: 9px;
+  }
+
+  .coffee-confirmation {
+    padding: 12px 10px;
   }
 
   .coffee-gift-button {
     font-size: 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: 0.4px;
+  }
+}
+
+/* VERY SMALL PHONES */
+
+@media (max-width: 360px) {
+  .cafe-menu-page {
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .cafe-menu-card {
+    padding: 16px 10px 13px;
+  }
+
+  .cafe-eyebrow {
+    letter-spacing: 2px;
+    font-size: 8px;
+  }
+
+  .coffee-option {
+    gap: 7px;
+    padding: 8px;
+  }
+
+  .coffee-details strong {
+    font-size: 10px;
+  }
+
+  .coffee-gift-button {
+    font-size: 9px;
+    padding: 10px 8px;
   }
 }

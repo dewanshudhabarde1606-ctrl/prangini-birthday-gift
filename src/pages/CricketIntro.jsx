@@ -48,7 +48,7 @@ function CricketIntro({ onPlay }) {
         </span>
 
         <h1>
-          HEY,
+          MISS,
           <span> CRICKETER!</span>
           <b>🏏</b>
         </h1>

@@ -1,4 +1,5 @@
-import { useRef, useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 
 import Welcome from "./pages/Welcome";
 import BirthdayJourney from "./pages/BirthdayJourney";
@@ -7,8 +8,27 @@ import websiteMusic from "./assets/music/website-music.mp3";
 
 function App() {
   const [started, setStarted] = useState(false);
-  const [musicOn, setMusicOn] = useState(true);
+  const [soundOn, setSoundOn] = useState(true);
+
   const musicRef = useRef(null);
+
+  useEffect(() => {
+    const applySound = () => {
+      document.querySelectorAll("audio").forEach((audio) => {
+        audio.muted = !soundOn;
+      });
+    };
+
+    applySound();
+
+    const observer = new MutationObserver(applySound);
+    observer.observe(document.body, {
+      childList: true,
+      subtree: true,
+    });
+
+    return () => observer.disconnect();
+  }, [soundOn]);
 
   const handleStart = async () => {
     setStarted(true);
@@ -23,31 +43,15 @@ function App() {
     }
   };
 
-  const toggleMusic = async () => {
-    if (!musicRef.current) return;
-
-    if (musicOn) {
-      musicRef.current.pause();
-      setMusicOn(false);
-    } else {
-      try {
-        await musicRef.current.play();
-        setMusicOn(true);
-      } catch (error) {
-        console.log("Music playback error:", error);
-      }
-    }
-  };
-
   return (
     <>
-     <audio
-  id="website-background-music"
-  ref={musicRef}
-  src={websiteMusic}
-  loop
-  preload="auto"
-/>
+      <audio
+        id="website-background-music"
+        ref={musicRef}
+        src={websiteMusic}
+        loop
+        preload="auto"
+      />
 
       {started ? (
         <BirthdayJourney />
@@ -55,14 +59,15 @@ function App() {
         <Welcome onYes={handleStart} />
       )}
 
-      <button
-        type="button"
-        className="music-toggle-button"
-        onClick={toggleMusic}
-        aria-label={musicOn ? "Turn music off" : "Turn music on"}
-      >
-        {musicOn ? "♫ SOUND ON" : "♫ SOUND OFF"}
-      </button>
+      <div className="global-sound-control">
+        <button
+          type="button"
+          className="music-toggle-button"
+          onClick={() => setSoundOn((previous) => !previous)}
+        >
+          {soundOn ? "♫ SOUND ON" : "♫ SOUND OFF"}
+        </button>
+      </div>
     </>
   );
 }

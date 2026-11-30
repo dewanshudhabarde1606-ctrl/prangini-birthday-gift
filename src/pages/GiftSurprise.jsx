@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import "./GiftSurprise.css";
 
@@ -53,7 +52,6 @@ function GiftSurprise() {
     playBoom();
   };
 
-  // Birthday celebration screen
   if (showBirthday) {
     return <BirthdayCelebration />;
   }
@@ -143,22 +141,8 @@ function GiftSurprise() {
             </div>
 
             <p className="chocolate-note">
-              A whole lot of chocolates, just to make you smile! 🍫
+              I heard girls have a special love for chocolates… so I got you some! 🍫♡ <br></br>              A whole lot of chocolates, just to make you smile! 🍫
             </p>
-
-            <div className="rose-divider">
-              ✧ ── 🌹 ── ✧
-            </div>
-
-            <div className="rose-message">
-              <div className="rose-icon">🌹</div>
-
-              <p>
-                Some may offer you a whole garden in a bouquet;
-                I'd rather give you one simple rose,
-                with all my heart.
-              </p>
-            </div>
 
             <p className="gift-signature">
               A LITTLE GIFT, WITH A LOT OF THOUGHT ♡
