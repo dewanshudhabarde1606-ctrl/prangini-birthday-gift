@@ -141,7 +141,7 @@ function GiftSurprise() {
             </div>
 
             <p className="chocolate-note">
-              I heard girls have a special love for chocolates… so I got you some! 🍫♡ <br></br>              A whole lot of chocolates, just to make you smile! 🍫
+              I'm still learning what you like, but I guess chocolates are a safe bet! 😉 And honestly, I'd love to discover all the little things that make you happy. 🍫♡ <br></br>              A whole lot of chocolates, just to make you smile! 🍫
             </p>
 
             <p className="gift-signature">

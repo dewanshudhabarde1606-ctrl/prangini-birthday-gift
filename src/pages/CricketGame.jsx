@@ -248,8 +248,8 @@ function CricketGame() {
 
       <section className="game-title">
         <span>DEV vs PRANGINI</span>
-        <h2>THE BOWLER vs THE BATTER</h2>
-        <p>You bowl. She bats. Let the fun begin!</p>
+        <h2>Only a SIX can make you the winner! Hit it big or keep trying! 🏏🔥</h2>
+        <p>I'll bowl, and your mission is to smash it for a SIX! 🏏🔥</p>
       </section>
 
       <section className="cricket-ground">

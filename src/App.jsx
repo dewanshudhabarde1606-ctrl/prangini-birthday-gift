@@ -12,6 +12,7 @@ function App() {
 
   const musicRef = useRef(null);
 
+  // Global sound control for all audio elements
   useEffect(() => {
     const applySound = () => {
       document.querySelectorAll("audio").forEach((audio) => {
@@ -22,6 +23,7 @@ function App() {
     applySound();
 
     const observer = new MutationObserver(applySound);
+
     observer.observe(document.body, {
       childList: true,
       subtree: true,
@@ -30,6 +32,7 @@ function App() {
     return () => observer.disconnect();
   }, [soundOn]);
 
+  // Start website and background music
   const handleStart = async () => {
     setStarted(true);
 
@@ -45,6 +48,7 @@ function App() {
 
   return (
     <>
+      {/* Website Background Music */}
       <audio
         id="website-background-music"
         ref={musicRef}
@@ -53,20 +57,45 @@ function App() {
         preload="auto"
       />
 
+      {/* Main Website */}
       {started ? (
         <BirthdayJourney />
       ) : (
         <Welcome onYes={handleStart} />
       )}
 
+      {/* Premium Global Sound Toggle */}
       <div className="global-sound-control">
+
+        <span className="sound-heading">
+          SOUND
+        </span>
+
         <button
           type="button"
-          className="music-toggle-button"
+          className={`sound-switch ${
+            soundOn ? "is-on" : "is-off"
+          }`}
           onClick={() => setSoundOn((previous) => !previous)}
+          aria-label={soundOn ? "Turn sound off" : "Turn sound on"}
+          aria-pressed={soundOn}
+          title={soundOn ? "Sound On" : "Sound Off"}
         >
-          {soundOn ? "♫ SOUND ON" : "♫ SOUND OFF"}
+          <span className="switch-track">
+
+            <span className="switch-knob">
+              <span className="switch-icon">
+                {soundOn ? "♫" : "×"}
+              </span>
+            </span>
+
+          </span>
         </button>
+
+        <span className={`sound-status ${soundOn ? "active" : ""}`}>
+          {soundOn ? "ON" : "OFF"}
+        </span>
+
       </div>
     </>
   );

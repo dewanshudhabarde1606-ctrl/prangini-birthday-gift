@@ -16,16 +16,8 @@ function BirthdayCelebration() {
   const musicRef = useRef(null);
   const blowTimerRef = useRef(null);
 
+  // Cleanup timer when component unmounts
   useEffect(() => {
-    const welcomeMusic = document.getElementById(
-      "website-background-music"
-    );
-
-    if (welcomeMusic) {
-      welcomeMusic.pause();
-      welcomeMusic.currentTime = 0;
-    }
-
     return () => {
       if (blowTimerRef.current) {
         window.clearTimeout(blowTimerRef.current);
@@ -37,8 +29,18 @@ function BirthdayCelebration() {
     setScene("cake");
   };
 
+  // Stop website background music when candles are blown
   const blowCandles = () => {
     if (blown) return;
+
+    const welcomeMusic = document.getElementById(
+      "website-background-music"
+    );
+
+    if (welcomeMusic) {
+      welcomeMusic.pause();
+      welcomeMusic.currentTime = 0;
+    }
 
     setBlown(true);
 
@@ -47,6 +49,7 @@ function BirthdayCelebration() {
     }, 1600);
   };
 
+  // Start birthday music after cutting the cake
   const cutCake = async () => {
     if (!showCutButton) return;
 
@@ -64,6 +67,7 @@ function BirthdayCelebration() {
     }
   };
 
+  // Retry birthday music if browser blocks playback
   const playBirthdayMusic = async () => {
     try {
       if (musicRef.current) {
@@ -77,6 +81,7 @@ function BirthdayCelebration() {
     }
   };
 
+  // Stop birthday music before opening letter
   const openLetterPage = () => {
     if (musicRef.current) {
       musicRef.current.pause();
@@ -92,12 +97,15 @@ function BirthdayCelebration() {
 
   return (
     <main className={`birthday-page birthday-${scene}`}>
+
+      {/* Birthday Music */}
       <audio
         ref={musicRef}
         src={birthdayMusic}
         preload="auto"
       />
 
+      {/* Background Video */}
       <video
         className="birthday-background-video"
         src={birthdayVideo}
@@ -109,8 +117,10 @@ function BirthdayCelebration() {
 
       <div className="birthday-video-overlay" />
 
+      {/* WELCOME SCENE */}
       {scene === "welcome" && (
         <section className="birthday-content birthday-welcome">
+
           <div className="birthday-stars">
             ✦　✧　♡　✧　✦
           </div>
@@ -144,11 +154,14 @@ function BirthdayCelebration() {
           >
             LET'S CELEBRATE! ✨
           </button>
+
         </section>
       )}
 
+      {/* CAKE SCENE */}
       {scene === "cake" && (
         <section className="birthday-content cake-scene">
+
           <p className="birthday-eyebrow">
             {blown
               ? "A WISH MADE WITH YOUR HEART ♡"
@@ -165,8 +178,11 @@ function BirthdayCelebration() {
               : "Close your eyes, make a wish and let your heart speak."}
           </p>
 
+          {/* CAKE */}
           <div className={`birthday-cake ${blown ? "candles-out" : ""}`}>
+
             <div className="cake-candles">
+
               <div className="candle candle-one">
                 <span className="flame" />
                 <span className="candle-smoke" />
@@ -181,6 +197,7 @@ function BirthdayCelebration() {
                 <span className="flame" />
                 <span className="candle-smoke" />
               </div>
+
             </div>
 
             <div className="cake-top">
@@ -193,10 +210,13 @@ function BirthdayCelebration() {
             <div className="cake-layer cake-layer-middle" />
             <div className="cake-layer cake-layer-bottom" />
             <div className="cake-plate" />
+
           </div>
 
+          {/* CANDLE BUTTON */}
           {!blown ? (
             <div className="cake-action-area">
+
               <button
                 type="button"
                 className="birthday-main-button blow-button"
@@ -208,9 +228,11 @@ function BirthdayCelebration() {
               <p className="cake-hint">
                 Make your wish... this moment is yours. ♡
               </p>
+
             </div>
           ) : (
             <div className="cake-action-area cake-cut-prompt">
+
               {!showCutButton ? (
                 <p className="cake-hint">
                   ✨ Your wish is in the universe...
@@ -230,13 +252,17 @@ function BirthdayCelebration() {
                   </button>
                 </>
               )}
+
             </div>
           )}
+
         </section>
       )}
 
+      {/* FINAL CELEBRATION */}
       {scene === "celebration" && (
         <section className="birthday-content birthday-finale">
+
           <div className="celebration-confetti">
             ✦　✧　🎉　✧　✦
           </div>
@@ -281,8 +307,10 @@ function BirthdayCelebration() {
           >
             NEXT SURPRISE 💌 →
           </button>
+
         </section>
       )}
+
     </main>
   );
 }

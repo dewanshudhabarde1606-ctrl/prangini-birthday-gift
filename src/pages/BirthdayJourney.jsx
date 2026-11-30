@@ -44,11 +44,14 @@ function BirthdayJourney() {
   const balloonSound13Ref = useRef(null);
   const balloonSound24Ref = useRef(null);
 
+  const specialPopupTimerRef = useRef(null);
+
   const [showTitle, setShowTitle] = useState(false);
   const [showEnter, setShowEnter] = useState(false);
   const [scene, setScene] = useState("platform");
   const [popped, setPopped] = useState([]);
   const [burst, setBurst] = useState(null);
+  const [showSpecialPopup, setShowSpecialPopup] = useState(false);
 
   useEffect(() => {
     const video = gateVideoRef.current;
@@ -77,21 +80,22 @@ function BirthdayJourney() {
     return () => {
       clearTimeout(titleTimer);
       clearTimeout(enterTimer);
+      clearTimeout(specialPopupTimerRef.current);
     };
   }, []);
 
- useEffect(() => {
-  if (scene === "cake") {
-    const welcomeMusic = document.getElementById(
-      "website-background-music"
-    );
+  useEffect(() => {
+    if (scene === "cake") {
+      const welcomeMusic = document.getElementById(
+        "website-background-music"
+      );
 
-    if (welcomeMusic) {
-      welcomeMusic.pause();
-      welcomeMusic.currentTime = 0;
+      if (welcomeMusic) {
+        welcomeMusic.pause();
+        welcomeMusic.currentTime = 0;
+      }
     }
-  }
-}, [scene]);
+  }, [scene]);
 
   // Create sound effects without external audio files
   const playTone = (
@@ -171,7 +175,6 @@ function BirthdayJourney() {
   const playCelebrationSound = () => {
     initializeAudio();
 
-    // Happy, bright celebration melody
     const melody = [
       [523.25, 0],
       [659.25, 0.16],
@@ -198,6 +201,10 @@ function BirthdayJourney() {
   const exploreMore = () => {
     setPopped([]);
     setBurst(null);
+    setShowSpecialPopup(false);
+
+    clearTimeout(specialPopupTimerRef.current);
+
     setScene("balloons");
   };
 
@@ -208,20 +215,29 @@ function BirthdayJourney() {
     playBalloonSound(id);
 
     const updated = [...popped, id];
+
     setPopped(updated);
     setBurst(id);
 
     setTimeout(() => setBurst(null), 650);
 
+    // After the fourth balloon bursts, wait 2 seconds
     if (updated.length === 4) {
       setTimeout(() => {
         playCelebrationSound();
       }, 500);
+
+      clearTimeout(specialPopupTimerRef.current);
+
+      specialPopupTimerRef.current = setTimeout(() => {
+        setShowSpecialPopup(true);
+      }, 2000);
     }
   };
 
   return (
     <main className="birthday-journey">
+
       <audio
         ref={announcementRef}
         src={announcementAudio}
@@ -249,6 +265,7 @@ function BirthdayJourney() {
       {/* PLATFORM SCENE */}
       {scene === "platform" && (
         <section className="platform-scene">
+
           <video
             ref={gateVideoRef}
             className="gate-video"
@@ -262,6 +279,7 @@ function BirthdayJourney() {
           <div className="platform-vignette" />
 
           <div className="platform-content">
+
             {showTitle && (
               <h1 className="birthday-express-title">
                 BIRTHDAY EXPRESS
@@ -276,6 +294,7 @@ function BirthdayJourney() {
                 ENTER THE TRAIN <span>♡</span>
               </button>
             )}
+
           </div>
         </section>
       )}
@@ -283,7 +302,9 @@ function BirthdayJourney() {
       {/* TRAIN JOURNEY SCENE */}
       {scene === "journey" && (
         <section className="journey-scene">
+
           <div className="journey-video-wrapper">
+
             <video
               ref={interiorVideoRef}
               className="train-interior-video"
@@ -296,6 +317,7 @@ function BirthdayJourney() {
             />
 
             <div className="journey-video-overlay" />
+
           </div>
 
           <div className="journey-caption">
@@ -309,12 +331,14 @@ function BirthdayJourney() {
               EXPLORE MORE <span>✦</span>
             </button>
           </div>
+
         </section>
       )}
 
       {/* BALLOON SURPRISE SCENE */}
       {scene === "balloons" && (
         <section className="balloon-scene">
+
           <div className="balloon-glow balloon-glow-one" />
           <div className="balloon-glow balloon-glow-two" />
 
@@ -336,7 +360,9 @@ function BirthdayJourney() {
           <div className="balloon-heading">
             <span>A LITTLE SURPRISE FOR YOU</span>
             <h1>Pop the Balloons!</h1>
-            <p>Four little balloons, four beautiful reasons to smile. ♡</p>
+            <p>
+              Four little balloons, four beautiful reasons to smile. ♡
+            </p>
           </div>
 
           <div className="balloon-progress">
@@ -344,8 +370,10 @@ function BirthdayJourney() {
           </div>
 
           <div className="balloon-container">
+
             {balloons.map((balloon, index) => (
               <div className="balloon-slot" key={balloon.id}>
+
                 {popped.includes(balloon.id) ? (
                   <div className="balloon-compliment">
                     <span>{balloon.emoji}</span>
@@ -375,52 +403,66 @@ function BirthdayJourney() {
                     ))}
                   </div>
                 )}
+
               </div>
             ))}
+
           </div>
 
           <p className="balloon-hint">
             Tap the balloons and discover your little surprises ✨
           </p>
 
+          {/* FLOWER SHOWER AFTER ALL FOUR BALLOONS */}
           {popped.length === 4 && (
-            <>
-              <div className="flower-shower">
-                {showerPieces.map((piece) => (
-                  <span
-                    key={piece.id}
-                    className="shower-piece"
-                    style={{
-                      left: `${piece.left}%`,
-                      animationDelay: `${piece.delay}s`,
-                      animationDuration: `${piece.duration}s`,
-                    }}
-                  >
-                    {piece.symbol}
-                  </span>
-                ))}
-              </div>
-
-              <div className="special-popup">
-                <div className="popup-sparkles">✧ ✦ ✧</div>
-                <div className="popup-heart">♡</div>
-                <span>A LITTLE REMINDER FOR YOU</span>
-                <h2>You Are So Special!</h2>
-
-                <p>
-                  Never forget how wonderful you are.
-                  The world is a little more beautiful with you in it. ♡
-                </p>
-
-                <button
-                  className="next-surprise-button"
-                  onClick={() => setScene("next")}
+            <div className="flower-shower">
+              {showerPieces.map((piece) => (
+                <span
+                  key={piece.id}
+                  className="shower-piece"
+                  style={{
+                    left: `${piece.left}%`,
+                    animationDelay: `${piece.delay}s`,
+                    animationDuration: `${piece.duration}s`,
+                  }}
                 >
-                  NEXT <span>→</span>
-                </button>
-              </div>
-            </>
+                  {piece.symbol}
+                </span>
+              ))}
+            </div>
           )}
+
+          {/* SPECIAL POPUP AFTER 2 SECONDS */}
+          {showSpecialPopup && (
+            <div className="special-popup">
+
+              <div className="popup-sparkles">
+                ✧ ✦ ✧
+              </div>
+
+              <div className="popup-heart">
+                ♡
+              </div>
+
+              <span>A LITTLE REMINDER FOR YOU</span>
+
+              <h2>You Are So Special!</h2>
+
+              <p>
+                Never forget how wonderful you are.
+                The world is a little more beautiful with you in it. ♡
+              </p>
+
+              <button
+                className="next-surprise-button"
+                onClick={() => setScene("next")}
+              >
+                NEXT <span>→</span>
+              </button>
+
+            </div>
+          )}
+
         </section>
       )}
 
@@ -431,6 +473,7 @@ function BirthdayJourney() {
 
       {/* CRICKET GAME SCENE */}
       {scene === "game" && <CricketGame />}
+
     </main>
   );
 }
