@@ -84,78 +84,28 @@ function LetterPage() {
             <div className="letter-message">
               <p className="letter-greeting">Hello Dear,</p>
 
-              <p>
-                First of all, don't think too much about this.
-                I just wanted to share something that I have
-                kept in my heart for quite some time.
-              </p>
+             <p>
+    It's been almost 6 months since we got to know each other.
+    Ya 6 months madhe, having you in my life has brought some
+    beautiful changes.
+  </p>
 
-              <p>
-                You are not just a friend to me. I feel something
-                more than that for you, something I could never
-                really put into words. Maybe I never found the
-                right moment, or maybe I never had the courage
-                to share my feelings with you. But one thing I
-                want you to know is that you are truly special
-                to me.
-              </p>
+  <p>
+    Starting madhe aapla bolna suru jhala, ani nakalat tu mala
+    avadayla lagli hotis. Slowly, tu majhyasathi ek special
+    person bant geli.{" "}
+    <strong>
+      I realised that I don't see you as just a friend anymore.
+      I genuinely like you, and my feelings for you are slowly
+      getting stronger.
+    </strong>
+  </p>
 
-              <p>
-                I have always tried my best to give importance
-                to your work, your priorities and everything
-                that matters to you. I always wanted to make
-                sure that you never had to face any difficulty
-                because of me. But I know I am not perfect.
-                Sometimes things went wrong, and there were
-                moments that made me feel bad too.
-              </p>
-
-              <p>
-                Honestly, I really enjoy talking to you.
-                I love listening to you, sharing little things
-                and even having conversations without any
-                particular reason. Sometimes, just talking
-                to you makes my day better.
-              </p>
-
-              <p>
-                But I also realised that I should not disturb
-                you just because I feel like talking. That's
-                why, before every call or message, I used to
-                think so much.
-              </p>
-
-              <p>
-                There were so many days when I wanted to call
-                you. I would type your number, get everything
-                ready, but somehow my finger would stop right
-                before pressing the call button. I kept
-                wondering, "What if I disturb her? What if
-                she is busy? What if she gets bored?"
-              </p>
-
-              <p>
-                Sometimes I even thought that maybe we don't
-                have enough topics to talk about. And trust me,
-                I am not a boring person! I can talk about so
-                many things, but somehow I become a little
-                nervous when it comes to talking to you.
-              </p>
-
-              <p>
-                I actually have so much more to write, but
-                for now, I just wanted to share this much.
-                Maybe you don't enjoy reading very long
-                messages, so I won't make this any longer.
-              </p>
-
-              <p>
-                But there is one thing I really want you to
-                remember: you are special to me. That's why
-                I put my time and effort into making all this
-                for you. Otherwise, I have a busy life too.
-              </p>
-
+  <p>
+    I wanted to tell you all this over a call, pan tu call
+    receive karat navhtis. Mhanun finally, I decided to
+    express my feelings through this website.
+  </p>
               <p>
                 And one last thing...
               </p>
