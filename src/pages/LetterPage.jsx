@@ -102,9 +102,12 @@ function LetterPage() {
   </p>
 
   <p>
-    I wanted to tell you all this over a call, pan tu call
-    receive karat navhtis. Mhanun finally, I decided to
-    express my feelings through this website.
+    Mala he sagla tula face to face confess karaycha hota,
+    pan unfortunately last time bad luck mule aapli bhet hou
+    shakli nahi. Ani tujhya busy schedule mule aapla call var
+    pan connect hou shakla nahi. Mhanun finally, 
+    I decided to express my feelings through this little website,
+    hoping I could share what's in my heart with you.
   </p>
               <p>
                 And one last thing...
